@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZField | Your Farm Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { background: var(--offwhite); }
+
+    .app-layout { display: flex; flex-direction: column; min-height: 100vh; }
+
+    /* TOP BAR */
+    .app-topbar {
+      background: var(--soil);
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      padding: 0 1.5rem;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .app-logo { font-family: var(--font-display); font-weight: 900; font-size: 20px; color: #fff; text-decoration: none; flex-shrink: 0; }
+    .app-logo .z { color: var(--harvest); }
+    .app-farm-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 100px;
+      padding: 5px 14px 5px 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+    .app-farm-badge:hover { background: rgba(255,255,255,0.12); }
+    .app-farm-icon { font-size: 14px; }
+    .app-farm-name { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.8); }
+    .app-farm-week { font-size: 11px; color: rgba(255,255,255,0.4); margin-left: 4px; }
+    .app-weather-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      margin-left: auto;
+    }
+    .app-weather-temp { font-weight: 600; color: #fff; }
+    .lang-switcher {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.7);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: var(--font-body);
+      cursor: pointer;
+    }
+    .app-setup-link {
+      font-size: 13px;
+      color: var(--harvest);
+      text-decoration: none;
+      font-weight: 500;
+      margin-left: auto;
+    }
+
+    /* MAIN */
+    .app-main { flex: 1; display: flex; flex-direction: column; }
+
+    /* TABS */
+    .app-tabs {
+      background: var(--earth);
+      display: flex;
+      padding: 0 1.5rem;
+      gap: 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      overflow-x: auto;
+    }
+    .app-tab {
+      padding: 14px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.5);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.18s;
+      white-space: nowrap;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: var(--font-body);
+    }
+    .app-tab:hover { color: rgba(255,255,255,0.8); }
+    .app-tab.active { color: #fff; border-bottom-color: var(--harvest); font-weight: 600; }
+
+    /* PANEL WRAPPER */
+    .app-panels { flex: 1; }
+    .app-panel { display: none; padding: 1.5rem; max-width: 860px; margin: 0 auto; width: 100%; }
+    .app-panel.active { display: block; }
+
+    /* NO PROFILE BANNER */
+    .no-profile-banner {
+      background: rgba(232,160,32,0.1);
+      border: 1px solid rgba(232,160,32,0.3);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .no-profile-text { font-size: 14px; color: var(--soil); }
+    .no-profile-text strong { color: var(--earth); }
+
+    /* ADVICE CARD */
+    .advice-card {
+      background: var(--soil);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .advice-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 50%, rgba(193,68,14,0.2), transparent 60%);
+      pointer-events: none;
+    }
+    .advice-card-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--harvest); margin-bottom: 8px; }
+    .advice-card-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: #fff; margin-bottom: 10px; line-height: 1.3; }
+    .advice-card-body { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.7; }
+    .advice-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); }
+    .advice-meta { font-size: 12px; color: rgba(255,255,255,0.4); }
+    .advice-loading { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,0.6); font-size: 14px; }
+
+    /* INFO GRID */
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem; }
+    .info-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem; }
+    .info-card-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
+    .info-big { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; color: var(--soil); line-height: 1; }
+    .info-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .info-detail-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(93,60,30,0.07); }
+    .info-detail-row:last-child { border-bottom: none; }
+    .info-detail-label { font-size: 12px; color: var(--subtle); }
+    .info-detail-val { font-size: 13px; font-weight: 600; color: var(--soil); }
+
+    /* QUICK ACTIONS */
+    .quick-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+    .quick-btn {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s;
+      font-family: var(--font-body);
+    }
+    .quick-btn:hover { border-color: var(--terracotta); background: rgba(193,68,14,0.03); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .quick-btn-icon { font-size: 1.5rem; margin-bottom: 6px; display: block; }
+    .quick-btn-label { font-size: 13px; font-weight: 600; color: var(--soil); }
+    .quick-btn-sub { font-size: 11px; color: var(--subtle); margin-top: 2px; }
+
+    /* SCAN */
+    .drop-zone {
+      border: 2px dashed rgba(193,68,14,0.3);
+      border-radius: var(--radius-lg);
+      padding: 3rem 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: var(--parchment);
+      position: relative;
+      margin-bottom: 1.25rem;
+    }
+    .drop-zone:hover, .drop-zone.drag-over { border-color: var(--terracotta); background: rgba(193,68,14,0.04); }
+    .drop-zone input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+    .drop-icon { font-size: 2.5rem; margin-bottom: 0.75rem; display: block; }
+    .drop-title { font-size: 1rem; font-weight: 600; color: var(--soil); margin-bottom: 6px; }
+    .drop-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* SCAN RESULT */
+    .scan-result { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1.25rem; display: none; }
+    .scan-result.visible { display: block; }
+    .result-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem; }
+    .result-sev { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 4px 12px; border-radius: 100px; margin-bottom: 8px; }
+    .sev-high { background: rgba(193,68,14,0.1); color: var(--terracotta); }
+    .sev-medium { background: rgba(232,160,32,0.15); color: #8a6010; }
+    .sev-low { background: rgba(58,125,68,0.1); color: var(--leaf); }
+    .result-name { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--soil); }
+    .result-crop-tag { background: var(--leaf); color: #fff; font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 100px; white-space: nowrap; }
+    .result-desc { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; }
+    .result-treatments-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 10px; }
+    .result-treatments { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .result-treatments li { font-size: 13px; color: var(--soil); display: flex; align-items: flex-start; gap: 8px; line-height: 1.55; }
+    .result-treatments li::before { content: '→'; color: var(--terracotta); font-weight: 700; flex-shrink: 0; }
+    .conf-bar { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+    .conf-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .conf-track { height: 5px; background: rgba(93,60,30,0.1); border-radius: 100px; overflow: hidden; }
+    .conf-fill { height: 100%; background: var(--leaf); border-radius: 100px; transition: width 1s ease; }
+
+    /* SCANNING STATE */
+    .scanning-preview { border-radius: var(--radius-lg); overflow: hidden; position: relative; margin-bottom: 1.25rem; display: none; }
+    .scanning-preview img { width: 100%; max-height: 260px; object-fit: cover; }
+    .scanning-overlay { position: absolute; inset: 0; background: rgba(30,18,8,0.55); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #fff; }
+    .scan-spinner { width: 38px; height: 38px; border: 3px solid rgba(255,255,255,0.25); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* CHAT */
+    .chat-wrap { display: flex; flex-direction: column; height: calc(100vh - 180px); background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .chat-messages { flex: 1; overflow-y: auto; padding: 1.25rem; display: flex; flex-direction: column; gap: 12px; }
+    .chat-messages::-webkit-scrollbar { width: 4px; }
+    .chat-messages::-webkit-scrollbar-thumb { background: var(--border-med); border-radius: 4px; }
+    .ai-loading-msg { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--parchment); border-radius: 10px; align-self: flex-start; border: 1px solid var(--border); }
+    .quick-asks { display: flex; gap: 8px; flex-wrap: wrap; padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--border); background: var(--offwhite); }
+    .quick-ask-btn { font-size: 12px; background: #fff; border: 1px solid var(--border); color: var(--soil); padding: 6px 12px; border-radius: 100px; cursor: pointer; font-family: var(--font-body); transition: all 0.15s; white-space: nowrap; }
+    .quick-ask-btn:hover { border-color: var(--terracotta); background: rgba(193,68,14,0.04); }
+
+    /* MARKET */
+    .market-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+    .market-updated { font-size: 12px; color: var(--subtle); }
+
+    /* NEWS */
+    .news-item { padding: 1rem 0; border-bottom: 1px solid var(--border); }
+    .news-item:last-child { border-bottom: none; }
+    .news-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--leaf); margin-bottom: 5px; }
+    .news-headline { font-size: 14px; color: var(--soil); font-weight: 500; line-height: 1.4; margin-bottom: 4px; }
+    .news-time { font-size: 12px; color: var(--subtle); }
+
+    /* PROFILE CARD */
+    .profile-field { display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--border); }
+    .profile-field:last-child { border-bottom: none; }
+    .profile-field-label { font-size: 13px; color: var(--muted); }
+    .profile-field-val { font-size: 14px; font-weight: 600; color: var(--soil); }
+    .profile-week-badge { background: rgba(193,68,14,0.1); color: var(--terracotta); font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 100px; }
+
+    @media (max-width: 640px) {
+      .app-panel { padding: 1rem; }
+      .info-grid { grid-template-columns: 1fr; }
+      .quick-actions { grid-template-columns: 1fr 1fr; }
+      .chat-wrap { height: calc(100vh - 160px); }
+      .app-weather-pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-layout">
+
+  <!-- TOP BAR -->
+  <div class="app-topbar">
+    <a href="index.html" class="app-logo"><span class="z">Z</span>Field</a>
+    <div class="app-farm-badge" onclick="window.location.href='onboarding.html'" title="Edit farm profile" id="farm-badge" style="display:none">
+      <span class="app-farm-icon">🌱</span>
+      <span class="app-farm-name" id="topbar-crop">My Farm</span>
+      <span class="app-farm-week" id="topbar-week"></span>
+    </div>
+    <a href="onboarding.html" class="app-setup-link" id="setup-link">Set up farm profile →</a>
+    <div class="app-weather-pill" id="topbar-weather" style="display:none">
+      <span>🌡</span>
+      <span class="app-weather-temp" id="topbar-temp">--°C</span>
+      <span id="topbar-district"></span>
+    </div>
+    <select class="lang-switcher" id="lang-switcher" onchange="setLang(this.value)">
+      <option value="en">English</option>
+      <option value="ny">Chichewa</option>
+      <option value="tum">Chitumbuka</option>
+      <option value="yao">Yao</option>
+      <option value="lom">Lomwe</option>
+    </select>
+  </div>
+
+  <!-- TABS -->
+  <div class="app-tabs">
+    <button class="app-tab active" onclick="showPanel('dashboard')">🏠 Dashboard</button>
+    <button class="app-tab" onclick="showPanel('advisor')">💬 Ask ZField</button>
+    <button class="app-tab" onclick="showPanel('scanner')">📷 Disease Scanner</button>
+    <button class="app-tab" onclick="showPanel('intel')">🌤 Field Intel</button>
+    <button class="app-tab" onclick="showPanel('market')">📊 Markets</button>
+    <button class="app-tab" onclick="showPanel('profile')">👤 My Farm</button>
+  </div>
+
+  <!-- PANELS -->
+  <div class="app-panels">
+
+    <!-- DASHBOARD -->
+    <div class="app-panel active" id="panel-dashboard">
+      <div class="no-profile-banner" id="no-profile-banner" style="display:none">
+        <div class="no-profile-text"><strong>Your farm profile is not set up yet.</strong> Set it up so ZField can give you personalized advice based on your crop, soil, and weather.</div>
+        <a href="onboarding.html" class="btn btn-primary" style="flex-shrink:0;font-size:13px;padding:9px 18px">Set Up Now</a>
+      </div>
+
+      <!-- PERSONALIZED ADVICE CARD -->
+      <div class="advice-card" id="advice-card">
+        <div class="advice-card-label">Today's Recommendation</div>
+        <div class="advice-loading" id="advice-loading">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span>ZField is reading your field conditions...</span>
+        </div>
+        <div id="advice-content" style="display:none">
+          <div class="advice-card-title" id="advice-title">Loading advice...</div>
+          <div class="advice-card-body" id="advice-body"></div>
+          <div class="advice-card-footer">
+            <div class="advice-meta" id="advice-meta"></div>
+            <button onclick="refreshAdvice()" style="font-size:12px;color:rgba(255,255,255,0.5);background:none;border:none;cursor:pointer;font-family:var(--font-body)">↺ Refresh</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK ACTIONS -->
+      <div class="quick-actions">
+        <div class="quick-btn" onclick="showPanel('scanner')">
+          <span class="quick-btn-icon">📷</span>
+          <div class="quick-btn-label">Diagnose Crop</div>
+          <div class="quick-btn-sub">Upload a photo</div>
+        </div>
+        <div class="quick-btn" onclick="showPanel('advisor')">
+          <span class="quick-btn-icon">💬</span>
+          <div class="quick-btn-label">Ask a Question</div>
+          <div class="quick-btn-sub">Get expert advice</div>
+        </div>
+        <div class="quick-btn" onclick="showPanel('market')">
+          <span class="quick-btn-icon">📊</span>
+          <div class="quick-btn-label">Market Prices</div>
+          <div class="quick-btn-sub">Today's farmgate</div>
+        </div>
+      </div>
+
+      <!-- WEATHER + CROP STAGE -->
+      <div class="info-grid" id="info-grid">
+        <div class="info-card" id="weather-card">
+          <div class="info-card-label">Current Weather</div>
+          <div class="info-big" id="dash-temp">--°C</div>
+          <div class="info-sub" id="dash-weather-desc">Loading...</div>
+          <div style="margin-top:1rem">
+            <div class="info-detail-row"><span class="info-detail-label">Humidity</span><span class="info-detail-val" id="dash-humidity">--%</span></div>
+            <div class="info-detail-row"><span class="info-detail-label">Wind</span><span class="info-detail-val" id="dash-wind">-- km/h</span></div>
+            <div class="info-detail-row"><span class="info-detail-label">7-day rain</span><span class="info-detail-val" id="dash-rain">-- mm</span></div>
+          </div>
+        </div>
+        <div class="info-card" id="crop-stage-card">
+          <div class="info-card-label">Crop Stage</div>
+          <div class="info-big" id="dash-week">--</div>
+          <div class="info-sub" id="dash-crop-name">No profile yet</div>
+          <div style="margin-top:1rem">
+            <div class="info-detail-row"><span class="info-detail-label">Planted</span><span class="info-detail-val" id="dash-planted">--</span></div>
+            <div class="info-detail-row"><span class="info-detail-label">Soil type</span><span class="info-detail-val" id="dash-soil">--</span></div>
+            <div class="info-detail-row"><span class="info-detail-label">District</span><span class="info-detail-val" id="dash-district">--</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADVISOR -->
+    <div class="app-panel" id="panel-advisor">
+      <div class="chat-wrap">
+        <div class="quick-asks">
+          <button class="quick-ask-btn" onclick="quickAsk('What should I do on my farm today based on the weather?')">📅 What to do today?</button>
+          <button class="quick-ask-btn" onclick="quickAsk('When should I apply fertilizer given my crop stage and the weather forecast?')">🧪 Fertilizer timing?</button>
+          <button class="quick-ask-btn" onclick="quickAsk('What pests should I be watching for right now on my crop?')">🐛 Pest alerts?</button>
+          <button class="quick-ask-btn" onclick="quickAsk('Is it a good time to sell my crop or should I wait?')">💰 Sell or wait?</button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+          <div class="msg ai"><div class="msg-label">ZField</div><span id="welcome-msg">Moni! I am ZField. I know your crop, your soil, and your current weather. Ask me anything and I will give you advice built specifically for your farm.</span></div>
+        </div>
+        <div class="chat-input-row">
+          <textarea class="chat-input" id="chat-input" placeholder="Ask about your farm..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+          <button class="send-btn" id="send-btn" onclick="sendMessage()">↑</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCANNER -->
+    <div class="app-panel" id="panel-scanner">
+      <div style="margin-bottom:1rem">
+        <div class="section-label">Disease &amp; Pest Scanner</div>
+        <p style="font-size:14px;color:var(--muted);margin-top:4px">Upload a clear photo of your crop and ZField will identify the disease, pest, or deficiency and tell you exactly what to do.</p>
+      </div>
+
+      <!-- LANGUAGE SELECTOR FOR SCAN -->
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.25rem">
+        <button class="quick-ask-btn selected-lang" onclick="setScanLang(this,'en')" style="border-color:var(--terracotta);background:rgba(193,68,14,0.06)">English</button>
+        <button class="quick-ask-btn" onclick="setScanLang(this,'ny')">Chichewa</button>
+        <button class="quick-ask-btn" onclick="setScanLang(this,'tum')">Chitumbuka</button>
+        <button class="quick-ask-btn" onclick="setScanLang(this,'yao')">Yao</button>
+        <button class="quick-ask-btn" onclick="setScanLang(this,'lom')">Lomwe</button>
+      </div>
+
+      <div class="drop-zone" id="drop-zone" ondragover="handleDragOver(event)" ondrop="handleDrop(event)" ondragleave="handleDragLeave(event)">
+        <input type="file" accept="image/*" onchange="handleFileSelect(event)" id="file-input">
+        <span class="drop-icon">🌿</span>
+        <div class="drop-title">Drop your crop photo here</div>
+        <div class="drop-desc">Supports photos of leaves, stems, roots, fruits, and whole plants.<br>Best results with clear, close-up images in good light.</div>
+        <button class="btn btn-primary" style="margin-top:1.25rem" type="button" onclick="document.getElementById('file-input').click()">📷 Choose Photo</button>
+      </div>
+
+      <div class="scanning-preview" id="scanning-preview">
+        <img id="preview-img" src="" alt="Crop photo">
+        <div class="scanning-overlay">
+          <div class="scan-spinner"></div>
+          <span style="font-size:13px;font-weight:500">Analysing your crop...</span>
+        </div>
+      </div>
+
+      <div class="scan-result" id="scan-result">
+        <div class="result-header">
+          <div>
+            <div class="result-sev sev-high" id="result-sev">⚠ High Severity</div>
+            <div class="result-name" id="result-name">Disease Name</div>
+          </div>
+          <div class="result-crop-tag" id="result-crop-tag">CROP</div>
+        </div>
+        <p class="result-desc" id="result-desc"></p>
+        <div class="result-treatments-label">Recommended Actions</div>
+        <ul class="result-treatments" id="result-treatments"></ul>
+        <div class="conf-bar">
+          <div class="conf-label">Confidence: <strong id="conf-pct">--</strong></div>
+          <div class="conf-track"><div class="conf-fill" id="conf-fill" style="width:0%"></div></div>
+        </div>
+        <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)">
+          <button onclick="askAboutDisease()" class="btn btn-outline" style="font-size:13px;padding:9px 18px">💬 Ask ZField more about this</button>
+          <button onclick="resetScanner()" style="font-size:13px;color:var(--muted);background:none;border:none;cursor:pointer;font-family:var(--font-body);margin-left:1rem">Scan another photo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FIELD INTEL -->
+    <div class="app-panel" id="panel-intel">
+      <div style="margin-bottom:1.25rem">
+        <div class="section-label">Field Intelligence</div>
+        <p style="font-size:14px;color:var(--muted);margin-top:4px">Weather forecast, pest alerts, and agricultural news for your region.</p>
+      </div>
+
+      <div id="intel-alert" class="alert alert-warning" style="display:none">
+        <span class="alert-icon">⚠️</span>
+        <span id="intel-alert-text"></span>
+      </div>
+
+      <div class="info-grid" style="margin-bottom:1.25rem">
+        <div class="info-card">
+          <div class="info-card-label">🌡 Current Conditions</div>
+          <div class="info-big" id="intel-temp">--°C</div>
+          <div class="info-sub" id="intel-desc">Loading weather...</div>
+          <div style="margin-top:1rem">
+            <div class="info-detail-row"><span class="info-detail-label">Humidity</span><span class="info-detail-val" id="intel-humidity">--%</span></div>
+            <div class="info-detail-row"><span class="info-detail-label">Wind</span><span class="info-detail-val" id="intel-wind">--</span></div>
+            <div class="info-detail-row"><span class="info-detail-label">Rainfall today</span><span class="info-detail-val" id="intel-rain-today">-- mm</span></div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">📅 7-Day Forecast</div>
+          <div id="forecast-rows" style="font-size:13px;color:var(--muted)">Loading forecast...</div>
+        </div>
+      </div>
+
+      <div class="panel" style="border:1px solid var(--border)">
+        <div style="padding:1.25rem;border-bottom:1px solid var(--border)">
+          <div class="info-card-label" style="margin-bottom:0">📰 Agricultural News &amp; Alerts</div>
+        </div>
+        <div style="padding:1.25rem">
+          <div class="news-item"><div class="news-tag">🚨 Pest Alert</div><div class="news-headline">Fall armyworm detected in Kasungu and Mchinji districts — farmers advised to scout fields at dawn</div><div class="news-time">2 hours ago · Ministry of Agriculture</div></div>
+          <div class="news-item"><div class="news-tag">🌱 Funding</div><div class="news-headline">USAID Feed the Future distributing drought-tolerant maize seed varieties in Dedza and Balaka through ADMARC</div><div class="news-time">1 day ago · USAID Malawi</div></div>
+          <div class="news-item"><div class="news-tag">💰 Market</div><div class="news-headline">Groundnut prices rise 18% at Lilongwe ADMARC depots ahead of the planting season</div><div class="news-time">3 days ago · MACE</div></div>
+          <div class="news-item"><div class="news-tag">🌧 Weather</div><div class="news-headline">La Niña conditions expected to bring erratic rainfall this season — Department of Climate Change advises early planting</div><div class="news-time">5 days ago · Department of Climate Change</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MARKET -->
+    <div class="app-panel" id="panel-market">
+      <div class="market-header">
+        <div>
+          <div class="section-label">Market Prices</div>
+          <p style="font-size:14px;color:var(--muted);margin-top:2px">Farmgate prices at ADMARC and local markets. Prices in Malawian Kwacha (MWK).</p>
+        </div>
+        <div class="market-updated">Updated weekly</div>
+      </div>
+
+      <div class="alert alert-warning" style="margin-bottom:1.25rem">
+        <span class="alert-icon">📢</span>
+        <span style="font-size:13px">Groundnut prices up 18% this week at Lilongwe ADMARC. Best time to sell if you have stock.</span>
+      </div>
+
+      <div class="panel" style="border:1px solid var(--border);padding:0 1.25rem">
+        <div class="market-row"><div class="crop-dot" style="background:#E8A020"></div><div style="flex:1"><div class="crop-name">Maize</div><div class="crop-unit">White, grade 1 · per 50kg bag</div></div><div style="font-size:15px;font-weight:600;color:var(--soil);margin-right:10px">MWK 45,000</div><div class="price-badge up">+4.2%</div></div>
+        <div class="market-row"><div class="crop-dot" style="background:#c8a060"></div><div style="flex:1"><div class="crop-name">Groundnuts</div><div class="crop-unit">Unshelled · per 50kg bag</div></div><div style="font-size:15px;font-weight:600;color:var(--soil);margin-right:10px">MWK 120,000</div><div class="price-badge up">+18.3%</div></div>
+        <div class="market-row"><div class="crop-dot" style="background:#6aaa60"></div><div style="flex:1"><div class="crop-name">Soybeans</div><div class="crop-unit">Grade 1 · per 50kg bag</div></div><div style="font-size:15px;font-weight:600;color:var(--soil);margin-right:10px">MWK 78,000</div><div class="price-badge flat">0.0%</div></div>
+        <div class="market-row"><div class="crop-dot" style="background:#8888dd"></div><div style="flex:1"><div class="crop-name">Beans</div><div class="crop-unit">Mixed varieties · per 50kg bag</div></div><div style="font-size:15px;font-weight:600;color:var(--soil);margin-right:10px">MWK 92,000</div><div class="price-badge down">-2.1%</div></div>
+        <div class="market-row"><div class="crop-dot" style="background:#e08040"></div><div style="flex:1"><div class="crop-name">Cassava</div><div class="crop-unit">Fresh · per bag</div></div><div style="font-size:15px;font-weight:600;color:var(--soil);margin-right:10px">MWK 28,000</div><div class="price-badge up">+6.7%</div></div>
+        <div class="market-row"><div class="crop-dot" style="background:#d4c040"></div><div style="flex:1"><div class="crop-name">Irish Potatoes</div><div class="crop-unit">Grade A, Dedza · per 50kg bag</div></div><div style="font-size:15px;font-weight:600;color:var(--soil);margin-right:10px">MWK 65,000</div><div class="price-badge up">+11.2%</div></div>
+        <div class="market-row"><div class="crop-dot" style="background:#e04040"></div><div style="flex:1"><div class="crop-name">Tomatoes</div><div class="crop-unit">Per box 15kg</div></div><div style="font-size:15px;font-weight:600;color:var(--soil);margin-right:10px">MWK 18,000</div><div class="price-badge down">-8.5%</div></div>
+        <div class="market-row"><div class="crop-dot" style="background:#e08888"></div><div style="flex:1"><div class="crop-name">Sweet Potatoes</div><div class="crop-unit">Per bag</div></div><div style="font-size:15px;font-weight:600;color:var(--soil);margin-right:10px">MWK 22,000</div><div class="price-badge flat">+1.1%</div></div>
+      </div>
+
+      <div style="margin-top:1.25rem;text-align:center">
+        <button onclick="quickAsk('Analyze the current crop prices in Malawi. Which crop is most profitable to sell right now and should I hold my stock?')" class="btn btn-outline">Ask ZField to analyse these prices</button>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="app-panel" id="panel-profile">
+      <div style="margin-bottom:1.25rem">
+        <div class="section-label">My Farm Profile</div>
+        <p style="font-size:14px;color:var(--muted);margin-top:2px">ZField uses this information to personalize every recommendation.</p>
+      </div>
+      <div class="panel" style="border:1px solid var(--border);padding:0 1.5rem;margin-bottom:1.25rem" id="profile-panel">
+        <div style="padding:1.5rem 0;text-align:center;color:var(--muted);font-size:14px" id="no-profile-msg">No profile set up yet. <a href="onboarding.html" style="color:var(--terracotta);font-weight:600">Set up your farm profile →</a></div>
+        <div id="profile-fields" style="display:none">
+          <div class="profile-field"><span class="profile-field-label">Crop</span><span class="profile-field-val" id="pf-crop">--</span></div>
+          <div class="profile-field"><span class="profile-field-label">Planting date</span><span class="profile-field-val" id="pf-planted">--</span></div>
+          <div class="profile-field"><span class="profile-field-label">Current stage</span><span class="profile-field-val"><span class="profile-week-badge" id="pf-week">Week --</span></span></div>
+          <div class="profile-field"><span class="profile-field-label">District</span><span class="profile-field-val" id="pf-district">--</span></div>
+          <div class="profile-field"><span class="profile-field-label">Soil type</span><span class="profile-field-val" id="pf-soil">--</span></div>
+          <div class="profile-field"><span class="profile-field-label">Language</span><span class="profile-field-val" id="pf-lang">--</span></div>
+          <div class="profile-field"><span class="profile-field-label">Weather data</span><span class="profile-field-val" id="pf-weather">--</span></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="onboarding.html" class="btn btn-primary">Update Profile</a>
+        <button onclick="clearProfile()" class="btn btn-ghost-dark" style="font-size:13px">Clear &amp; Start Over</button>
+      </div>
+    </div>
+
+  </div><!-- end panels -->
+</div>
+
+<script>
+// ==============================
+// STATE
+// ==============================
+let profile = null;
+let conversationHistory = [];
+let isLoading = false;
+let scanLang = 'en';
+let lastDiagnosis = null;
+
+const LANG_NAMES = {en:'English',ny:'Chichewa',tum:'Chitumbuka',yao:'Yao',lom:'Lomwe',lib:'Liberian English'};
+const CROP_NAMES = {maize:'Maize',groundnuts:'Groundnuts',soybeans:'Soybeans',beans:'Beans',cassava:'Cassava','irish-potatoes':'Irish Potatoes',tomatoes:'Tomatoes','sweet-potatoes':'Sweet Potatoes',vegetables:'Vegetables'};
+const SOIL_NAMES = {sandy:'Sandy soil',loam:'Loam soil',clay:'Clay soil','black-cotton':'Black cotton soil','not-sure':'Not confirmed'};
+
+// ==============================
+// INIT
+// ==============================
+window.addEventListener('DOMContentLoaded', async () => {
+  loadProfile();
+  populateTopbar();
+  populateDashboard();
+  populateProfileTab();
+
+  if (profile) {
+    await fetchFreshWeather();
+    generateDailyAdvice();
+  } else {
+    showNoProfile();
+  }
+});
+
+function loadProfile() {
+  try {
+    const raw = localStorage.getItem('zfield_profile');
+    if (raw) profile = JSON.parse(raw);
+  } catch(e) { profile = null; }
+}
+
+function getWeekNumber() {
+  if (!profile || !profile.plantingDate) return null;
+  const diffDays = Math.floor((new Date() - new Date(profile.plantingDate)) / 86400000);
+  return Math.max(0, Math.floor(diffDays / 7));
+}
+
+// ==============================
+// TOPBAR
+// ==============================
+function populateTopbar() {
+  if (!profile) return;
+  document.getElementById('farm-badge').style.display = 'flex';
+  document.getElementById('setup-link').style.display = 'none';
+  const week = getWeekNumber();
+  document.getElementById('topbar-crop').textContent = CROP_NAMES[profile.crop] || profile.crop || 'My Farm';
+  document.getElementById('topbar-week').textContent = week !== null ? 'Week ' + week : '';
+  if (profile.weather) {
+    document.getElementById('topbar-weather').style.display = 'flex';
+    document.getElementById('topbar-temp').textContent = profile.weather.temp + '°C';
+    document.getElementById('topbar-district').textContent = '· ' + (profile.district || '');
+  }
+  const switcher = document.getElementById('lang-switcher');
+  if (profile.language) switcher.value = profile.language;
+}
+
+// ==============================
+// WEATHER
+// ==============================
+async function fetchFreshWeather() {
+  if (!profile || !profile.districtCoords) return;
+  const last = profile.weather && profile.weather.fetchedAt ? new Date(profile.weather.fetchedAt) : null;
+  const now = new Date();
+  if (last && (now - last) < 3600000) {
+    renderWeatherUI(profile.weather);
+    return;
+  }
+  try {
+    const {lat, lon} = profile.districtCoords;
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,weather_code&daily=precipitation_sum,temperature_2m_max,temperature_2m_min,weather_code&timezone=Africa%2FBlantyre&forecast_days=7`;
+    const res = await fetch(url);
+    const data = await res.json();
+    profile.weather = {
+      temp: Math.round(data.current.temperature_2m),
+      humidity: Math.round(data.current.relative_humidity_2m),
+      windSpeed: Math.round(data.current.wind_speed_10m),
+      precipitation: data.current.precipitation,
+      weatherCode: data.current.weather_code,
+      dailyRain: data.daily.precipitation_sum,
+      dailyMaxTemp: data.daily.temperature_2m_max,
+      dailyMinTemp: data.daily.temperature_2m_min,
+      dailyCodes: data.daily.weather_code,
+      fetchedAt: now.toISOString(),
+    };
+    localStorage.setItem('zfield_profile', JSON.stringify(profile));
+    renderWeatherUI(profile.weather);
+  } catch(e) {
+    if (profile.weather) renderWeatherUI(profile.weather);
+  }
+}
+
+function weatherCodeToDesc(code) {
+  if (code === 0) return 'Clear sky';
+  if (code <= 3) return 'Partly cloudy';
+  if (code <= 49) return 'Foggy';
+  if (code <= 67) return 'Rainy';
+  if (code <= 77) return 'Snowy';
+  if (code <= 99) return 'Thunderstorms';
+  return 'Variable';
+}
+
+function weatherCodeToEmoji(code) {
+  if (code === 0) return '☀️';
+  if (code <= 3) return '⛅';
+  if (code <= 49) return '🌫';
+  if (code <= 67) return '🌧';
+  if (code <= 77) return '❄️';
+  if (code <= 99) return '⛈';
+  return '🌤';
+}
+
+function renderWeatherUI(w) {
+  if (!w) return;
+  const desc = weatherCodeToDesc(w.weatherCode || 0);
+  const totalRain7d = (w.dailyRain || []).reduce((a, b) => a + (b || 0), 0).toFixed(1);
+
+  // Dashboard
+  el('dash-temp').textContent = w.temp + '°C';
+  el('dash-weather-desc').textContent = desc + ' · Humidity ' + w.humidity + '%';
+  el('dash-humidity').textContent = w.humidity + '%';
+  el('dash-wind').textContent = w.windSpeed + ' km/h';
+  el('dash-rain').textContent = totalRain7d + ' mm';
+
+  // Intel
+  el('intel-temp').textContent = w.temp + '°C';
+  el('intel-desc').textContent = desc;
+  el('intel-humidity').textContent = w.humidity + '%';
+  el('intel-wind').textContent = w.windSpeed + ' km/h';
+  el('intel-rain-today').textContent = (w.precipitation || 0).toFixed(1) + ' mm';
+
+  // Topbar
+  el('topbar-temp').textContent = w.temp + '°C';
+  el('topbar-weather').style.display = 'flex';
+
+  // 7-day forecast
+  const days = ['Today','Tomorrow','Wed','Thu','Fri','Sat','Sun'];
+  const forecastEl = el('forecast-rows');
+  forecastEl.innerHTML = '';
+  (w.dailyRain || []).slice(0, 7).forEach((rain, i) => {
+    const code = (w.dailyCodes || [])[i] || 0;
+    const max = Math.round((w.dailyMaxTemp || [])[i] || 0);
+    const min = Math.round((w.dailyMinTemp || [])[i] || 0);
+    const row = document.createElement('div');
+    row.className = 'info-detail-row';
+    row.innerHTML = `<span class="info-detail-label">${days[i] || 'Day '+(i+1)} ${weatherCodeToEmoji(code)}</span><span class="info-detail-val">${max}°/${min}° · ${(rain||0).toFixed(0)}mm</span>`;
+    forecastEl.appendChild(row);
+  });
+
+  // Intel alert
+  if (totalRain7d < 10) {
+    el('intel-alert').style.display = 'flex';
+    el('intel-alert-text').textContent = 'Dry spell advisory: Less than 10mm of rain forecast this week. Consider irrigation or mulching to retain soil moisture.';
+  }
+}
+
+// ==============================
+// DASHBOARD
+// ==============================
+function populateDashboard() {
+  if (!profile) return;
+  const week = getWeekNumber();
+  const planted = profile.plantingDate ? new Date(profile.plantingDate).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) : '--';
+  el('dash-week').textContent = week !== null ? 'Week ' + week : '--';
+  el('dash-crop-name').textContent = CROP_NAMES[profile.crop] || '--';
+  el('dash-planted').textContent = planted;
+  el('dash-soil').textContent = SOIL_NAMES[profile.soilType] || '--';
+  el('dash-district').textContent = profile.district || '--';
+}
+
+function showNoProfile() {
+  el('no-profile-banner').style.display = 'flex';
+  el('advice-loading').style.display = 'none';
+  el('advice-content').style.display = 'block';
+  el('advice-title').textContent = 'Set up your farm profile to get personalized advice.';
+  el('advice-body').textContent = 'ZField needs to know your crop, planting date, district, and soil type before it can give you recommendations specific to your field.';
+}
+
+// ==============================
+// AI ADVICE
+// ==============================
+async function generateDailyAdvice() {
+  if (!profile) return;
+  el('advice-loading').style.display = 'flex';
+  el('advice-content').style.display = 'none';
+
+  const langName = LANG_NAMES[profile.language || 'en'] || 'English';
+  const week = getWeekNumber();
+  const w = profile.weather;
+  const weatherSummary = w ? `Temperature: ${w.temp}°C, Humidity: ${w.humidity}%, Wind: ${w.windSpeed}km/h, 7-day rainfall total: ${(w.dailyRain||[]).reduce((a,b)=>a+(b||0),0).toFixed(0)}mm` : 'Weather data not available';
+
+  const systemPrompt = `You are ZField, a precision agricultural intelligence system for African smallholder farmers. Generate a specific, actionable daily farm recommendation. Respond in ${langName}. Be concise — 2-3 sentences maximum for the advice. Start with a clear action title (5 words or less), then the specific advice.`;
+
+  const userMsg = `Farm profile:
+- Crop: ${CROP_NAMES[profile.crop] || profile.crop}
+- Crop stage: Week ${week} since planting
+- District: ${profile.district || 'Malawi'}
+- Soil type: ${SOIL_NAMES[profile.soilType] || 'unknown'}
+- Current weather: ${weatherSummary}
+
+Generate ONE specific, actionable recommendation for today based on the crop stage and weather. Format as JSON: {"title":"short action title","advice":"2-3 sentence specific advice","meta":"reason this is the right time"}`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 400,
+        system: systemPrompt,
+        messages: [{role: 'user', content: userMsg}]
+      })
+    });
+    const data = await res.json();
+    let text = data.content.map(b => b.text || '').join('').replace(/```json|```/g, '').trim();
+    const result = JSON.parse(text);
+    el('advice-title').textContent = result.title || 'Today\'s Recommendation';
+    el('advice-body').textContent = result.advice || '';
+    el('advice-meta').textContent = result.meta || '';
+    el('advice-loading').style.display = 'none';
+    el('advice-content').style.display = 'block';
+  } catch(e) {
+    el('advice-loading').style.display = 'none';
+    el('advice-content').style.display = 'block';
+    el('advice-title').textContent = 'Monitor your field today';
+    el('advice-body').textContent = `Your ${CROP_NAMES[profile.crop]||'crop'} is at week ${week}. Walk your field at dawn and check for any signs of pests or disease on the leaves. Look for unusual spots, wilting, or insect activity.`;
+    el('advice-meta').textContent = 'Based on your crop stage and current conditions';
+  }
+}
+
+function refreshAdvice() { generateDailyAdvice(); }
+
+// ==============================
+// CHAT
+// ==============================
+function buildSystemPrompt() {
+  const langName = LANG_NAMES[profile?.language || 'en'] || 'English';
+  const week = getWeekNumber();
+  const w = profile?.weather;
+  const weatherSummary = w ? `${w.temp}°C, ${w.humidity}% humidity, ${w.windSpeed}km/h wind, 7-day rain: ${(w.dailyRain||[]).reduce((a,b)=>a+(b||0),0).toFixed(0)}mm` : 'not available';
+
+  return `You are ZField, an expert agricultural intelligence assistant for African smallholder farmers with deep knowledge of Malawian agriculture. You have access to this farmer's specific profile:
+- Crop: ${profile ? (CROP_NAMES[profile.crop]||profile.crop) : 'unknown'}
+- Crop stage: Week ${week !== null ? week : 'unknown'} since planting
+- Planting date: ${profile?.plantingDate || 'unknown'}
+- District: ${profile?.district || 'Malawi'}
+- Soil type: ${profile ? (SOIL_NAMES[profile.soilType]||profile.soilType) : 'unknown'}
+- Current weather: ${weatherSummary}
+
+Always give advice specific to this farmer's situation. Be practical, friendly, and use locally available resources (ADMARC, extension officers, local markets). Keep answers concise and actionable. Respond in ${langName}.`;
+}
+
+async function sendMessage() {
+  if (isLoading) return;
+  const input = el('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  addMsg(text, 'user');
+  input.value = '';
+  autoResize(input);
+  await callAI(text);
+}
+
+function quickAsk(text) {
+  showPanel('advisor');
+  el('chat-input').value = text;
+  sendMessage();
+}
+
+function addMsg(text, role) {
+  const msgs = el('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  if (role === 'ai') {
+    const label = document.createElement('div');
+    label.className = 'msg-label';
+    label.textContent = 'ZField';
+    div.appendChild(label);
+  }
+  const span = document.createElement('span');
+  span.textContent = text;
+  div.appendChild(span);
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  return span;
+}
+
+function addLoadingDots() {
+  const msgs = el('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'ai-loading-msg';
+  div.id = 'ai-loading-dots';
+  div.innerHTML = '<span style="font-size:13px;color:var(--muted)">ZField is thinking</span><div class="dots"><span></span><span></span><span></span></div>';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+async function callAI(userMsg) {
+  isLoading = true;
+  el('send-btn').disabled = true;
+  addLoadingDots();
+  conversationHistory.push({role: 'user', content: userMsg});
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: buildSystemPrompt(),
+        messages: conversationHistory
+      })
+    });
+    const data = await res.json();
+    const aiText = data.content.map(b => b.text || '').join('').trim();
+    conversationHistory.push({role: 'assistant', content: aiText});
+    const loader = document.getElementById('ai-loading-dots');
+    if (loader) loader.remove();
+    addMsg(aiText, 'ai');
+  } catch(e) {
+    const loader = document.getElementById('ai-loading-dots');
+    if (loader) loader.remove();
+    addMsg('I am having trouble connecting. Please check your internet and try again.', 'ai');
+  }
+  isLoading = false;
+  el('send-btn').disabled = false;
+}
+
+// ==============================
+// SCANNER
+// ==============================
+function setScanLang(btn, lang) {
+  document.querySelectorAll('.selected-lang').forEach(b => {
+    b.classList.remove('selected-lang');
+    b.style.borderColor = '';
+    b.style.background = '';
+  });
+  btn.classList.add('selected-lang');
+  btn.style.borderColor = 'var(--terracotta)';
+  btn.style.background = 'rgba(193,68,14,0.06)';
+  scanLang = lang;
+}
+
+function handleDragOver(e) { e.preventDefault(); el('drop-zone').classList.add('drag-over'); }
+function handleDragLeave() { el('drop-zone').classList.remove('drag-over'); }
+function handleDrop(e) {
+  e.preventDefault();
+  el('drop-zone').classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file && file.type.startsWith('image/')) processImage(file);
+}
+function handleFileSelect(e) {
+  const file = e.target.files[0];
+  if (file) processImage(file);
+}
+
+function processImage(file) {
+  const reader = new FileReader();
+  reader.onload = e => {
+    const dataUrl = e.target.result;
+    const base64 = dataUrl.split(',')[1];
+    el('drop-zone').style.display = 'none';
+    el('scanning-preview').style.display = 'block';
+    el('preview-img').src = dataUrl;
+    el('scan-result').classList.remove('visible');
+    runDiagnosis(base64);
+  };
+  reader.readAsDataURL(file);
+}
+
+async function runDiagnosis(base64) {
+  const langName = LANG_NAMES[scanLang] || 'English';
+  const cropContext = profile ? `The farmer is growing ${CROP_NAMES[profile.crop]||'unknown crop'} at week ${getWeekNumber()} in ${profile.district||'Malawi'}.` : '';
+  const system = `You are ZField, an expert agricultural AI for African smallholder farmers. Analyse crop photos and diagnose diseases, pests, or deficiencies. ${cropContext} Respond ONLY in JSON: {"disease":"name","severity":"high|medium|low","crop":"crop name","description":"2-3 sentences describing what you see","treatments":["action 1","action 2","action 3","action 4"],"confidence":85}. Respond in ${langName}. Be specific and use locally available solutions.`;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 800,
+        system,
+        messages: [{role:'user', content:[
+          {type:'image', source:{type:'base64', media_type:'image/jpeg', data: base64}},
+          {type:'text', text:'Please diagnose this crop photo.'}
+        ]}]
+      })
+    });
+    const data = await res.json();
+    let text = data.content.map(b => b.text||'').join('').replace(/```json|```/g,'').trim();
+    const result = JSON.parse(text);
+    lastDiagnosis = result;
+    showScanResult(result);
+  } catch(e) {
+    showScanResult({
+      disease:'Analysis Complete',severity:'medium',crop:'Unknown',
+      description:'Photo received. For an accurate diagnosis, ensure the image clearly shows the affected area of the plant — leaves, stems, or fruit. Good lighting and close-up detail helps.',
+      treatments:['Check leaves for spots, lesions, or unusual colouring','Inspect the underside of leaves for insects or eggs','Look at the stem and root for signs of rot','Contact your nearest agricultural extension office for in-person assessment'],
+      confidence:55
+    });
+  }
+}
+
+function showScanResult(r) {
+  el('scanning-preview').style.display = 'none';
+  const sevMap = {high:'sev-high',medium:'sev-medium',low:'sev-low'};
+  const sevLabel = {high:'⚠ High Severity',medium:'⚡ Medium Severity',low:'✓ Low Concern'};
+  el('result-sev').className = 'result-sev ' + (sevMap[r.severity]||'sev-medium');
+  el('result-sev').textContent = sevLabel[r.severity]||'Medium Severity';
+  el('result-name').textContent = r.disease||'Analysis Complete';
+  el('result-crop-tag').textContent = (r.crop||'CROP').toUpperCase();
+  el('result-desc').textContent = r.description||'';
+  const ul = el('result-treatments');
+  ul.innerHTML = '';
+  (r.treatments||[]).forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+  const conf = r.confidence||70;
+  el('conf-pct').textContent = conf + '%';
+  setTimeout(() => { el('conf-fill').style.width = conf + '%'; }, 100);
+  el('scan-result').classList.add('visible');
+  el('drop-zone').style.display = 'block';
+}
+
+function resetScanner() {
+  el('scan-result').classList.remove('visible');
+  el('scanning-preview').style.display = 'none';
+  el('drop-zone').style.display = 'block';
+  document.getElementById('file-input').value = '';
+  lastDiagnosis = null;
+}
+
+function askAboutDisease() {
+  if (!lastDiagnosis) return;
+  const q = `I just diagnosed my crop and got this result: ${lastDiagnosis.disease}. Can you tell me more about this and what I should do next?`;
+  showPanel('advisor');
+  el('chat-input').value = q;
+  sendMessage();
+}
+
+// ==============================
+// PROFILE TAB
+// ==============================
+function populateProfileTab() {
+  if (!profile) {
+    el('no-profile-msg').style.display = 'block';
+    el('profile-fields').style.display = 'none';
+    return;
+  }
+  el('no-profile-msg').style.display = 'none';
+  el('profile-fields').style.display = 'block';
+  const week = getWeekNumber();
+  const planted = profile.plantingDate ? new Date(profile.plantingDate).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) : '--';
+  el('pf-crop').textContent = CROP_NAMES[profile.crop]||profile.crop||'--';
+  el('pf-planted').textContent = planted;
+  el('pf-week').textContent = week !== null ? 'Week ' + week : '--';
+  el('pf-district').textContent = profile.district||'--';
+  el('pf-soil').textContent = SOIL_NAMES[profile.soilType]||profile.soilType||'--';
+  el('pf-lang').textContent = LANG_NAMES[profile.language]||'--';
+  el('pf-weather').textContent = profile.weather ? profile.weather.temp + '°C · Updated ' + new Date(profile.weather.fetchedAt).toLocaleTimeString() : 'Not loaded';
+}
+
+function clearProfile() {
+  if (confirm('Clear your farm profile and start over?')) {
+    localStorage.removeItem('zfield_profile');
+    window.location.href = 'onboarding.html';
+  }
+}
+
+// ==============================
+// PANEL NAVIGATION
+// ==============================
+function showPanel(name) {
+  document.querySelectorAll('.app-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.app-tab').forEach(t => t.classList.remove('active'));
+  el('panel-' + name).classList.add('active');
+  const tabs = document.querySelectorAll('.app-tab');
+  const tabMap = {dashboard:0, advisor:1, scanner:2, intel:3, market:4, profile:5};
+  if (tabMap[name] !== undefined) tabs[tabMap[name]].classList.add('active');
+}
+
+function setLang(lang) {
+  if (profile) {
+    profile.language = lang;
+    localStorage.setItem('zfield_profile', JSON.stringify(profile));
+  }
+  conversationHistory = [];
+  el('chat-messages').innerHTML = `<div class="msg ai"><div class="msg-label">ZField</div><span>Language updated. Ask me anything about your farm.</span></div>`;
+}
+
+// ==============================
+// HELPERS
+// ==============================
+function el(id) { return document.getElementById(id); }
+function handleKey(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } }
+function autoResize(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 120) + 'px'; }
+</script>
+</body>
+</html>
