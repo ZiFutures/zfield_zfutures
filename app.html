@@ -741,18 +741,16 @@ async function generateDailyAdvice() {
 Generate ONE specific, actionable recommendation for today based on the crop stage and weather. Format as JSON: {"title":"short action title","advice":"2-3 sentence specific advice","meta":"reason this is the right time"}`;
 
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
+    const res = await fetch('/api/chat', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 400,
         system: systemPrompt,
         messages: [{role: 'user', content: userMsg}]
       })
     });
     const data = await res.json();
-    let text = data.content.map(b => b.text || '').join('').replace(/```json|```/g, '').trim();
+    let text = (data.text || '').replace(/```json|```/g, '').trim();
     const result = JSON.parse(text);
     el('advice-title').textContent = result.title || 'Today\'s Recommendation';
     el('advice-body').textContent = result.advice || '';
@@ -841,18 +839,16 @@ async function callAI(userMsg) {
   addLoadingDots();
   conversationHistory.push({role: 'user', content: userMsg});
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
+    const res = await fetch('/api/chat', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 1000,
         system: buildSystemPrompt(),
         messages: conversationHistory
       })
     });
     const data = await res.json();
-    const aiText = data.content.map(b => b.text || '').join('').trim();
+    const aiText = (data.text || '').trim();
     conversationHistory.push({role: 'assistant', content: aiText});
     const loader = document.getElementById('ai-loading-dots');
     if (loader) loader.remove();
@@ -913,22 +909,15 @@ async function runDiagnosis(base64) {
   const cropContext = profile ? `The farmer is growing ${CROP_NAMES[profile.crop]||'unknown crop'} at week ${getWeekNumber()} in ${profile.district||'Malawi'}.` : '';
   const system = `You are ZField, an expert agricultural AI for African smallholder farmers. Analyse crop photos and diagnose diseases, pests, or deficiencies. ${cropContext} Respond ONLY in JSON: {"disease":"name","severity":"high|medium|low","crop":"crop name","description":"2-3 sentences describing what you see","treatments":["action 1","action 2","action 3","action 4"],"confidence":85}. Respond in ${langName}. Be specific and use locally available solutions.`;
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
+    const res = await fetch('/api/diagnose', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 800,
         system,
-        messages: [{role:'user', content:[
-          {type:'image', source:{type:'base64', media_type:'image/jpeg', data: base64}},
-          {type:'text', text:'Please diagnose this crop photo.'}
-        ]}]
+        image: base64
       })
     });
-    const data = await res.json();
-    let text = data.content.map(b => b.text||'').join('').replace(/```json|```/g,'').trim();
-    const result = JSON.parse(text);
+    const result = await res.json();
     lastDiagnosis = result;
     showScanResult(result);
   } catch(e) {
