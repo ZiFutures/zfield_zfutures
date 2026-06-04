@@ -542,7 +542,7 @@ let isLoading = false;
 let scanLang = 'en';
 let lastDiagnosis = null;
 
-const LANG_NAMES = {en:'English',ny:'Chichewa',tum:'Chitumbuka',yao:'Yao',lom:'Lomwe',lib:'Liberian English'};
+const LANG_NAMES = {en:'English',ny:'Chichewa',tum:'Chitumbuka',yao:'Yao',lom:'Lomwe'};
 const CROP_NAMES = {maize:'Maize',groundnuts:'Groundnuts',soybeans:'Soybeans',beans:'Beans',cassava:'Cassava','irish-potatoes':'Irish Potatoes',tomatoes:'Tomatoes','sweet-potatoes':'Sweet Potatoes',vegetables:'Vegetables'};
 const SOIL_NAMES = {sandy:'Sandy soil',loam:'Loam soil',clay:'Clay soil','black-cotton':'Black cotton soil','not-sure':'Not confirmed'};
 
@@ -592,7 +592,10 @@ function populateTopbar() {
     document.getElementById('topbar-district').textContent = '· ' + (profile.district || '');
   }
   const switcher = document.getElementById('lang-switcher');
-  if (profile.language) switcher.value = profile.language;
+  if (profile && profile.language && switcher) {
+    switcher.value = profile.language;
+    scanLang = profile.language;
+  }
 }
 
 // ==============================
@@ -724,7 +727,7 @@ async function generateDailyAdvice() {
   el('advice-loading').style.display = 'flex';
   el('advice-content').style.display = 'none';
 
-  const langName = LANG_NAMES[profile.language || 'en'] || 'English';
+  const langName = LANG_NAMES[getCurrentLang()] || 'English';
   const week = getWeekNumber();
   const w = profile.weather;
   const weatherSummary = w ? `Temperature: ${w.temp}°C, Humidity: ${w.humidity}%, Wind: ${w.windSpeed}km/h, 7-day rainfall total: ${(w.dailyRain||[]).reduce((a,b)=>a+(b||0),0).toFixed(0)}mm` : 'Weather data not available';
@@ -773,7 +776,7 @@ function refreshAdvice() { generateDailyAdvice(); }
 // CHAT
 // ==============================
 function buildSystemPrompt() {
-  const langName = LANG_NAMES[profile?.language || 'en'] || 'English';
+  const langName = LANG_NAMES[getCurrentLang()] || 'English';
   const week = getWeekNumber();
   const w = profile?.weather;
   const weatherSummary = w ? `${w.temp}°C, ${w.humidity}% humidity, ${w.windSpeed}km/h wind, 7-day rain: ${(w.dailyRain||[]).reduce((a,b)=>a+(b||0),0).toFixed(0)}mm` : 'not available';
@@ -913,7 +916,7 @@ function processImage(file) {
 }
 
 async function runDiagnosis(base64, mediaType) {
-  const langName = LANG_NAMES[scanLang] || 'English';
+  const langName = LANG_NAMES[scanLang] || LANG_NAMES[getCurrentLang()] || 'English';
   const cropContext = profile ? `The farmer is growing ${CROP_NAMES[profile.crop]||'unknown crop'} at week ${getWeekNumber()} in ${profile.district||'Malawi'}.` : '';
   const system = `You are ZField, an expert agricultural AI for African smallholder farmers. Analyse crop photos and diagnose diseases, pests, or deficiencies. ${cropContext} Respond ONLY in JSON: {"disease":"name","severity":"high|medium|low","crop":"crop name","description":"2-3 sentences describing what you see","treatments":["action 1","action 2","action 3","action 4"],"confidence":85}. Respond in ${langName}. Be specific and use locally available solutions.`;
   try {
@@ -1015,13 +1018,19 @@ function showPanel(name) {
   if (tabMap[name] !== undefined) tabs[tabMap[name]].classList.add('active');
 }
 
+// Always read from the switcher so language changes take effect immediately
+function getCurrentLang() {
+  return document.getElementById('lang-switcher')?.value || profile?.language || 'en';
+}
+
 function setLang(lang) {
   if (profile) {
     profile.language = lang;
     localStorage.setItem('zfield_profile', JSON.stringify(profile));
   }
+  // Reset conversation so next message uses new language
   conversationHistory = [];
-  el('chat-messages').innerHTML = `<div class="msg ai"><div class="msg-label">ZField</div><span>Language updated. Ask me anything about your farm.</span></div>`;
+  el('chat-messages').innerHTML = `<div class="msg ai"><div class="msg-label">ZField</div><span>Language updated to ${LANG_NAMES[lang]||lang}. Ask me anything about your farm.</span></div>`;
 }
 
 // ==============================
