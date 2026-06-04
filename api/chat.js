@@ -1,7 +1,11 @@
 export default async function handler(req, res) {
-  // Only allow POST
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  // Check API key is available
+  if (!process.env.ANTHROPIC_API_KEY) {
+    return res.status(500).json({ error: 'API key not configured' });
   }
 
   const { messages, system } = req.body;
@@ -19,7 +23,7 @@ export default async function handler(req, res) {
         'anthropic-version': '2023-06-01',
       },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
+        model: 'claude-haiku-4-5-20251001',
         max_tokens: 1000,
         system: system || 'You are ZField, an expert agricultural assistant for African smallholder farmers.',
         messages,
@@ -29,6 +33,7 @@ export default async function handler(req, res) {
     const data = await response.json();
 
     if (!response.ok) {
+      console.error('Anthropic API error:', JSON.stringify(data));
       return res.status(response.status).json({ error: data.error?.message || 'Anthropic API error' });
     }
 
@@ -37,6 +42,6 @@ export default async function handler(req, res) {
 
   } catch (error) {
     console.error('Chat function error:', error);
-    return res.status(500).json({ error: 'Internal server error' });
+    return res.status(500).json({ error: error.message || 'Internal server error' });
   }
 }
