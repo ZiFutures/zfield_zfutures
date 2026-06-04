@@ -750,6 +750,7 @@ Generate ONE specific, actionable recommendation for today based on the crop sta
       })
     });
     const data = await res.json();
+    console.log('Advice API response:', data);
     let text = (data.text || '').replace(/```json|```/g, '').trim();
     const result = JSON.parse(text);
     el('advice-title').textContent = result.title || 'Today\'s Recommendation';
@@ -816,7 +817,8 @@ function addMsg(text, role) {
     div.appendChild(label);
   }
   const span = document.createElement('span');
-  span.textContent = text;
+  // Ensure text is always a string
+  span.textContent = typeof text === 'string' ? text : JSON.stringify(text);
   div.appendChild(span);
   msgs.appendChild(div);
   msgs.scrollTop = msgs.scrollHeight;
@@ -848,7 +850,8 @@ async function callAI(userMsg) {
       })
     });
     const data = await res.json();
-    const aiText = (data.text || '').trim();
+    console.log('API response:', data);
+    const aiText = (data.text || data.error || 'No response received').trim();
     conversationHistory.push({role: 'assistant', content: aiText});
     const loader = document.getElementById('ai-loading-dots');
     if (loader) loader.remove();
