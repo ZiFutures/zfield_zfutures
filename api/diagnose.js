@@ -11,13 +11,11 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  // Check API key is available
   if (!process.env.ANTHROPIC_API_KEY) {
     return res.status(500).json({ error: 'API key not configured' });
   }
 
   const { image, mediaType, system } = req.body;
-
   if (!image) {
     return res.status(400).json({ error: 'Missing image data' });
   }
@@ -40,7 +38,7 @@ Use locally available treatments. If no disease is visible, give general care ad
         'anthropic-version': '2023-06-01',
       },
       body: JSON.stringify({
-        model: 'claude-haiku-4-5-20251001',
+        model: 'claude-haiku-4-5-20251001',  // cheapest vision model, keep this
         max_tokens: 800,
         system: systemPrompt,
         messages: [
