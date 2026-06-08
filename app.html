@@ -645,11 +645,15 @@ async function sendMessage() {
   chatHistory.push({ role: 'user', content: text });
   showTyping();
 
-  const langInstruction = chatLang === 'en' ? '' : 
-    chatLang === 'ny' ? 'Yankha mu Chichewa.' :
-    chatLang === 'tum' ? 'Yankha mu Chitumbuka.' :
-    chatLang === 'yao' ? 'Jibu kwa Yao.' :
-    chatLang === 'lom' ? 'Yankha mu Chilomwe.' : '';
+  const langInstructions = {
+  en: 'Respond in English only.',
+  ny: 'IMPORTANT: You MUST respond ONLY in Chichewa (Nyanja) as spoken in Malawi. Do NOT mix in Swahili, Tumbuka, or any other language. Pure Chichewa only.',
+  tum: 'IMPORTANT: You MUST respond ONLY in Chitumbuka as spoken in Northern Malawi. No mixing with other languages.',
+  yao: 'IMPORTANT: You MUST respond ONLY in Yao as spoken in Southern Malawi. No mixing.',
+  lom: 'IMPORTANT: You MUST respond ONLY in Lomwe as spoken in Southern Malawi. No mixing.',
+};
+
+const langInstruction = langInstructions[chatLang] || langInstructions.en;
 
   const systemPrompt = `You are ZField, a precision agricultural advisor for smallholder farmers in Malawi, Africa. You have deep knowledge of:
 - Local Malawi crops: maize, groundnuts, soybeans, beans, cassava, sweet potatoes, vegetables, tobacco
