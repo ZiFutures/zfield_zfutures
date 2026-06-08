@@ -661,32 +661,35 @@ async function sendMessage() {
 - Smallholder context: limited budget, organic alternatives, locally available inputs
 - Malawi districts and their agricultural conditions
 ${langInstruction}
-Keep responses practical, specific, and actionable. Reference local products and conditions. Be warm and encouraging.`;
+Keep responses practical, specific, and actionable. Be warm and encouraging.`;
 
   try {
-    const response = await fetch('https://api.anthropic.com/v1/messages', {
+    const response = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 1000,
-        system: systemPrompt,
-        messages: chatHistory
+        messages: chatHistory,
+        system: systemPrompt
       })
     });
     const data = await response.json();
     hideTyping();
-    const reply = data.content?.[0]?.text || 'Sorry, I could not get a response. Please check your connection.';
+
+    if (!response.ok) {
+      addMessage('bot', 'Sorry, something went wrong: ' + (data.error || 'Unknown error'));
+      return;
+    }
+
+    const reply = data.text || 'Sorry, I could not get a response.';
     chatHistory.push({ role: 'assistant', content: reply });
     addMessage('bot', reply);
-    // Feed to community RAG (simulate)
     addToRAG(text, reply);
+
   } catch (e) {
     hideTyping();
-    addMessage('bot', 'No connection. In the full offline app, ZField uses LLaMA 3 running locally on your device — no internet needed. Reconnect to use the cloud version.');
+    addMessage('bot', 'Connection error. Please check your internet and try again.');
   }
 }
-
 function addToRAG(question, answer) {
   // In production: POST to /api/rag/ingest with question+answer
   console.log('[RAG] New Q&A added to training pipeline:', question.substring(0,50));
