@@ -19,7 +19,7 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.5; max-width: 420px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
-  
+
   /* TOP BAR */
   .topbar { background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
   .logo { display: flex; align-items: center; gap: 8px; }
@@ -27,7 +27,6 @@
   .logo-text { font-weight: 600; font-size: 16px; color: var(--text); }
   .logo-sub { font-size: 11px; color: var(--text-muted); }
   .lang-btn { background: var(--gray-light); border: 1px solid var(--border); border-radius: 20px; padding: 5px 12px; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px; color: var(--text); font-weight: 500; }
-  .lang-btn:active { opacity: 0.7; }
 
   /* LANGUAGE MODAL */
   .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 200; display: none; align-items: flex-end; justify-content: center; }
@@ -54,16 +53,14 @@
   .screen { display: none; flex: 1; overflow-y: auto; }
   .screen.active { display: flex; flex-direction: column; }
 
-  /* HOME SCREEN */
+  /* HOME */
   .hero-card { margin: 16px; background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 100%); border-radius: var(--radius); padding: 20px; color: white; }
   .hero-greeting { font-size: 13px; opacity: 0.8; margin-bottom: 4px; }
   .hero-title { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
   .hero-stat { display: flex; gap: 16px; }
   .hero-stat-item { background: rgba(255,255,255,0.15); border-radius: 8px; padding: 8px 12px; font-size: 12px; }
   .hero-stat-val { font-size: 18px; font-weight: 700; }
-
   .section-title { font-size: 13px; font-weight: 600; color: var(--text-muted); padding: 16px 16px 8px; letter-spacing: 0.3px; }
-
   .alert-card { margin: 0 16px 12px; border-radius: var(--radius-sm); border: 1px solid; padding: 12px 14px; }
   .alert-card.warning { background: #FFFBF0; border-color: #F9CB42; }
   .alert-card.info { background: var(--blue-light); border-color: #B5D4F4; }
@@ -73,7 +70,6 @@
   .alert-card.info .alert-label { color: var(--blue); }
   .alert-card.success .alert-label { color: var(--green-dark); }
   .alert-text { font-size: 13px; color: var(--text); line-height: 1.4; }
-
   .price-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border); }
   .price-crop { font-weight: 500; font-size: 14px; }
   .price-detail { font-size: 12px; color: var(--text-muted); }
@@ -81,16 +77,15 @@
   .price-change { font-size: 11px; margin-left: 4px; }
   .up { color: #3B6D11; } .down { color: #A32D2D; }
 
-  /* CHAT SCREEN */
+  /* CHAT */
   .chat-header { padding: 12px 16px; background: var(--card); border-bottom: 1px solid var(--border); }
   .chat-header-title { font-weight: 600; font-size: 15px; }
   .chat-header-sub { font-size: 12px; color: var(--text-muted); }
-  .chat-lang-select { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .chat-lang-select { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
   .chat-lang-label { font-size: 12px; color: var(--text-muted); }
   .chat-lang-pills { display: flex; gap: 6px; flex-wrap: wrap; }
   .lang-pill { padding: 4px 10px; border-radius: 20px; border: 1px solid var(--border); font-size: 12px; cursor: pointer; background: var(--card); color: var(--text-muted); }
   .lang-pill.active { background: var(--green); color: white; border-color: var(--green); }
-
   .messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-height: 300px; }
   .msg { max-width: 85%; }
   .msg.user { align-self: flex-end; }
@@ -105,20 +100,44 @@
   .dot:nth-child(2) { animation-delay: 0.2s; }
   .dot:nth-child(3) { animation-delay: 0.4s; }
   @keyframes bounce { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
-
   .chat-input-area { padding: 12px 16px; background: var(--card); border-top: 1px solid var(--border); display: flex; gap: 10px; align-items: flex-end; }
   .chat-input { flex: 1; border: 1px solid var(--border-md); border-radius: 20px; padding: 10px 14px; font-size: 14px; outline: none; resize: none; max-height: 100px; background: var(--bg); color: var(--text); font-family: inherit; }
   .chat-input:focus { border-color: var(--green); }
   .send-btn { width: 40px; height: 40px; background: var(--green); border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .send-btn:active { opacity: 0.8; }
   .send-btn svg { width: 18px; height: 18px; }
 
-  /* COMMUNITY SCREEN */
+  /* DIAGNOSE */
+  .diagnose-header { padding: 16px; background: var(--card); border-bottom: 1px solid var(--border); }
+  .diagnose-title { font-size: 17px; font-weight: 700; }
+  .diagnose-sub { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+  .upload-area { margin: 16px; border: 2px dashed var(--border-md); border-radius: var(--radius); padding: 32px 16px; text-align: center; cursor: pointer; background: var(--card); transition: all 0.15s; }
+  .upload-area:hover { border-color: var(--green); background: var(--green-light); }
+  .upload-icon { font-size: 40px; margin-bottom: 12px; }
+  .upload-text { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+  .upload-hint { font-size: 12px; color: var(--text-muted); }
+  .upload-input { display: none; }
+  .diagnose-preview { margin: 0 16px 16px; border-radius: var(--radius); overflow: hidden; position: relative; }
+  .diagnose-preview img { width: 100%; border-radius: var(--radius); display: block; }
+  .diagnose-btn { margin: 0 16px 16px; width: calc(100% - 32px); background: var(--green); color: white; border: none; border-radius: var(--radius-sm); padding: 14px; font-size: 15px; font-weight: 600; cursor: pointer; display: none; }
+  .diagnose-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .diagnose-result { margin: 0 16px 16px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: none; }
+  .result-disease { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .result-crop { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+  .result-severity { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 12px; }
+  .severity-high { background: #FAECE7; color: var(--coral); }
+  .severity-medium { background: var(--amber-light); color: var(--amber); }
+  .severity-low { background: var(--green-light); color: var(--green-dark); }
+  .result-desc { font-size: 13px; color: var(--text); line-height: 1.6; margin-bottom: 12px; }
+  .result-treatments-title { font-size: 12px; font-weight: 700; color: var(--text-hint); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .result-treatment { display: flex; gap: 8px; margin-bottom: 8px; font-size: 13px; line-height: 1.5; }
+  .treatment-num { width: 20px; height: 20px; background: var(--green); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .result-confidence { font-size: 12px; color: var(--text-hint); margin-top: 12px; }
+
+  /* COMMUNITY */
   .community-header { padding: 16px; background: var(--card); border-bottom: 1px solid var(--border); }
   .community-title { font-size: 17px; font-weight: 700; }
   .community-sub { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
   .new-post-btn { width: 100%; background: var(--green); color: white; border: none; border-radius: var(--radius-sm); padding: 12px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 12px; }
-
   .post-card { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 16px; }
   .post-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
   .post-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--green-light); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--green-dark); flex-shrink: 0; }
@@ -128,11 +147,11 @@
   .post-text { font-size: 14px; line-height: 1.5; margin-bottom: 10px; }
   .post-tag { display: inline-block; background: var(--green-light); color: var(--green-dark); font-size: 11px; font-weight: 600; border-radius: 4px; padding: 2px 8px; margin-right: 6px; margin-bottom: 4px; }
   .post-actions { display: flex; gap: 16px; margin-top: 8px; }
-  .post-action { font-size: 12px; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; gap: 4px; }
+  .post-action { font-size: 12px; color: var(--text-muted); cursor: pointer; }
   .post-action.liked { color: var(--green); }
   .rag-badge { display: inline-flex; align-items: center; gap: 4px; background: var(--amber-light); color: var(--amber); font-size: 10px; font-weight: 700; border-radius: 4px; padding: 2px 6px; margin-left: auto; }
 
-  /* NEW POST MODAL */
+  /* POST MODAL */
   .post-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 200; display: none; align-items: flex-end; justify-content: center; }
   .post-modal.open { display: flex; }
   .post-modal-inner { background: var(--card); border-radius: 20px 20px 0 0; width: 100%; max-width: 420px; padding: 24px 20px 32px; }
@@ -141,7 +160,7 @@
   .post-submit { width: 100%; background: var(--green); color: white; border: none; border-radius: var(--radius); padding: 14px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 12px; }
   .post-cancel { width: 100%; background: none; color: var(--text-muted); border: none; padding: 12px; font-size: 14px; cursor: pointer; margin-top: 4px; }
 
-  /* PROFILE/SETTINGS */
+  /* PROFILE */
   .profile-section { margin: 0 16px 16px; }
   .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); }
   .setting-label { font-size: 14px; font-weight: 500; }
@@ -150,8 +169,8 @@
   .setting-badge { background: var(--green-light); color: var(--green-dark); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
   .section-header { font-size: 12px; font-weight: 700; color: var(--text-hint); letter-spacing: 0.5px; text-transform: uppercase; padding: 16px 16px 8px; }
 
-  /* Scrollbar */
-  ::-webkit-scrollbar { width: 4px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: var(--border-md); border-radius: 2px; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-thumb { background: var(--border-md); border-radius: 2px; }
 </style>
 </head>
 <body>
@@ -162,7 +181,7 @@
     <div class="logo-icon">🌾</div>
     <div>
       <div class="logo-text">ZField</div>
-      <div class="logo-sub" id="topbar-sub">by ZFutures</div>
+      <div class="logo-sub">by ZFutures</div>
     </div>
   </div>
   <button class="lang-btn" onclick="openLangModal()">
@@ -175,27 +194,27 @@
 <!-- LANGUAGE MODAL -->
 <div class="modal-overlay" id="lang-modal" onclick="closeLangModal(event)">
   <div class="modal">
-    <div class="modal-title" id="modal-title-ui">Choose your language</div>
-    <div class="modal-sub" id="modal-sub-ui">Select how you want to see the app AND chat with ZField</div>
+    <div class="modal-title">Choose your language</div>
+    <div class="modal-sub">Select app language and chat language separately</div>
     <div class="lang-section">
-      <div class="lang-section-label" id="modal-ui-label">App language</div>
+      <div class="lang-section-label">App language</div>
       <div class="lang-grid" id="ui-lang-options"></div>
     </div>
     <div class="lang-section">
-      <div class="lang-section-label" id="modal-chat-label">Chat language (talk to ZField)</div>
+      <div class="lang-section-label">Chat language — ZField responds in this language</div>
       <div class="lang-grid" id="chat-lang-options-modal"></div>
     </div>
-    <button class="modal-apply" id="modal-apply-btn" onclick="applyLanguage()">Apply language</button>
+    <button class="modal-apply" onclick="applyLanguage()">Apply language</button>
   </div>
 </div>
 
-<!-- NEW POST MODAL -->
+<!-- POST MODAL -->
 <div class="post-modal" id="post-modal" onclick="closePostModal(event)">
   <div class="post-modal-inner">
-    <div class="modal-title" id="post-modal-title">Share with the community</div>
-    <div class="modal-sub" id="post-modal-sub" style="margin-bottom:12px">Your question or tip will also help train ZField's knowledge base</div>
-    <textarea class="post-textarea" id="new-post-text" id="post-modal-placeholder" placeholder="Share a farming tip, ask a question, or report what you're seeing in your field..."></textarea>
-    <button class="post-submit" id="post-submit-btn" onclick="submitPost()">Post to community</button>
+    <div class="modal-title">Share with the community</div>
+    <div class="modal-sub" style="margin-bottom:12px">Your question or tip helps train ZField's knowledge base</div>
+    <textarea class="post-textarea" id="new-post-text" placeholder="Share a farming tip, ask a question, or report what you are seeing in your field..."></textarea>
+    <button class="post-submit" onclick="submitPost()">Post to community</button>
     <button class="post-cancel" onclick="closePostModal()">Cancel</button>
   </div>
 </div>
@@ -204,19 +223,23 @@
 <div class="tabs">
   <div class="tab active" onclick="showTab('home')" id="tab-home">
     <span class="tab-icon">🏠</span>
-    <span id="tab-home-label">Home</span>
+    <span>Home</span>
   </div>
   <div class="tab" onclick="showTab('chat')" id="tab-chat">
     <span class="tab-icon">💬</span>
-    <span id="tab-chat-label">Ask ZField</span>
+    <span>Ask ZField</span>
+  </div>
+  <div class="tab" onclick="showTab('diagnose')" id="tab-diagnose">
+    <span class="tab-icon">📷</span>
+    <span>Diagnose</span>
   </div>
   <div class="tab" onclick="showTab('community')" id="tab-community">
     <span class="tab-icon">👥</span>
-    <span id="tab-community-label">Community</span>
+    <span>Community</span>
   </div>
   <div class="tab" onclick="showTab('profile')" id="tab-profile">
     <span class="tab-icon">⚙️</span>
-    <span id="tab-profile-label">Profile</span>
+    <span>Profile</span>
   </div>
 </div>
 
@@ -224,46 +247,41 @@
 <div class="screen active" id="screen-home">
   <div class="hero-card">
     <div class="hero-greeting" id="home-greeting">Good morning, Farmer</div>
-    <div class="hero-title" id="home-title">Your field update for today</div>
+    <div class="hero-title">Your field update for today</div>
     <div class="hero-stat">
-      <div class="hero-stat-item"><div class="hero-stat-val">24°C</div>Temperature</div>
-      <div class="hero-stat-item"><div class="hero-stat-val">Week 8</div>Maize stage</div>
-      <div class="hero-stat-item"><div class="hero-stat-val">Rain Thu</div>87% chance</div>
+      <div class="hero-stat-item"><div class="hero-stat-val" id="home-temp">--°C</div>Temperature</div>
+      <div class="hero-stat-item"><div class="hero-stat-val" id="home-week">--</div>Crop stage</div>
+      <div class="hero-stat-item"><div class="hero-stat-val" id="home-rain">--</div>Rain forecast</div>
     </div>
   </div>
-
-  <div class="section-title" id="home-alerts-title">Alerts for your farm</div>
+  <div class="section-title">Alerts for your farm</div>
   <div class="alert-card warning">
-    <div class="alert-label" id="alert1-label">Pest alert</div>
-    <div class="alert-text" id="alert1-text">Fall Armyworm detected in Lilongwe districts. Scout your field at dawn — check leaf undersides for egg masses. Report sightings to community.</div>
+    <div class="alert-label">Pest alert</div>
+    <div class="alert-text">Fall Armyworm detected in Lilongwe districts. Scout your field at dawn — check leaf undersides for egg masses.</div>
   </div>
   <div class="alert-card success">
-    <div class="alert-label" id="alert2-label">Recommendation</div>
-    <div class="alert-text" id="alert2-text">Rain forecast in 3 days. Apply top-dressing fertilizer tomorrow morning for maximum uptake. Soil moisture currently low — ideal absorption window.</div>
+    <div class="alert-label">Recommendation</div>
+    <div class="alert-text">Rain forecast in 3 days. Apply top-dressing fertilizer tomorrow morning for maximum uptake. Soil moisture currently low — ideal absorption window.</div>
   </div>
   <div class="alert-card info">
-    <div class="alert-label" id="alert3-label">Market update</div>
-    <div class="alert-text" id="alert3-text">Maize prices up 4.2% at ADMARC this week. Consider holding stock if your storage conditions allow.</div>
+    <div class="alert-label">Market update</div>
+    <div class="alert-text">Maize prices up 4.2% at ADMARC this week. Consider holding stock if your storage conditions allow.</div>
   </div>
-
-  <div class="section-title" id="home-prices-title">Market prices today</div>
-  <div id="prices-list">
-    <div class="price-row"><div><div class="price-crop">🌽 Maize</div><div class="price-detail">ADMARC · 50kg bag</div></div><div style="text-align:right"><div class="price-val">MWK 45,000 <span class="up price-change">↑4.2%</span></div></div></div>
-    <div class="price-row"><div><div class="price-crop">🥜 Groundnuts</div><div class="price-detail">Local market · 50kg</div></div><div style="text-align:right"><div class="price-val">MWK 95,000 <span class="up price-change">↑1.1%</span></div></div></div>
-    <div class="price-row"><div><div class="price-crop">🫘 Soybeans</div><div class="price-detail">ADMARC · 50kg bag</div></div><div style="text-align:right"><div class="price-val">MWK 72,000 <span class="down price-change">↓0.8%</span></div></div></div>
-    <div class="price-row"><div><div class="price-crop">🍅 Tomatoes</div><div class="price-detail">Lilongwe market · crate</div></div><div style="text-align:right"><div class="price-val">MWK 18,000 <span class="up price-change">↑7.3%</span></div></div></div>
-  </div>
-
+  <div class="section-title">Market prices today</div>
+  <div class="price-row"><div><div class="price-crop">🌽 Maize</div><div class="price-detail">ADMARC · 50kg bag</div></div><div style="text-align:right"><div class="price-val">MWK 45,000 <span class="up price-change">↑4.2%</span></div></div></div>
+  <div class="price-row"><div><div class="price-crop">🥜 Groundnuts</div><div class="price-detail">Local market · 50kg</div></div><div style="text-align:right"><div class="price-val">MWK 95,000 <span class="up price-change">↑1.1%</span></div></div></div>
+  <div class="price-row"><div><div class="price-crop">🫘 Soybeans</div><div class="price-detail">ADMARC · 50kg bag</div></div><div style="text-align:right"><div class="price-val">MWK 72,000 <span class="down price-change">↓0.8%</span></div></div></div>
+  <div class="price-row"><div><div class="price-crop">🍅 Tomatoes</div><div class="price-detail">Lilongwe market · crate</div></div><div style="text-align:right"><div class="price-val">MWK 18,000 <span class="up price-change">↑7.3%</span></div></div></div>
   <div style="height:24px"></div>
 </div>
 
 <!-- CHAT SCREEN -->
 <div class="screen" id="screen-chat">
   <div class="chat-header">
-    <div class="chat-header-title" id="chat-header-title">Ask ZField</div>
-    <div class="chat-header-sub" id="chat-header-sub">Powered by LLaMA 3 · Malawi farming knowledge base</div>
+    <div class="chat-header-title">Ask ZField</div>
+    <div class="chat-header-sub">Powered by LLaMA 3 · Malawi farming knowledge base</div>
     <div class="chat-lang-select">
-      <span class="chat-lang-label" id="chat-lang-label-txt">Chat in:</span>
+      <span class="chat-lang-label">Chat in:</span>
       <div class="chat-lang-pills" id="chat-lang-pills"></div>
     </div>
   </div>
@@ -276,12 +294,32 @@
   </div>
 </div>
 
+<!-- DIAGNOSE SCREEN -->
+<div class="screen" id="screen-diagnose">
+  <div class="diagnose-header">
+    <div class="diagnose-title">Crop Diagnosis</div>
+    <div class="diagnose-sub">Take or upload a photo of your crop — ZField will identify the problem and give you treatment steps</div>
+  </div>
+  <div class="upload-area" onclick="document.getElementById('photo-input').click()">
+    <div class="upload-icon">📷</div>
+    <div class="upload-text">Tap to take a photo or upload</div>
+    <div class="upload-hint">Works best with a clear, close-up photo of the affected leaf, stem, or fruit</div>
+  </div>
+  <input type="file" id="photo-input" class="upload-input" accept="image/*" capture="environment" onchange="handlePhotoUpload(event)">
+  <div class="diagnose-preview" id="diagnose-preview" style="display:none">
+    <img id="preview-img" src="" alt="Crop photo">
+  </div>
+  <button class="diagnose-btn" id="diagnose-btn" onclick="runDiagnosis()">Diagnose this crop</button>
+  <div class="diagnose-result" id="diagnose-result"></div>
+  <div style="height:24px"></div>
+</div>
+
 <!-- COMMUNITY SCREEN -->
 <div class="screen" id="screen-community">
   <div class="community-header">
-    <div class="community-title" id="community-title">ZField Community</div>
-    <div class="community-sub" id="community-sub">Discussions here train ZField's knowledge base automatically</div>
-    <button class="new-post-btn" id="new-post-btn" onclick="openPostModal()">+ Share with community</button>
+    <div class="community-title">ZField Community</div>
+    <div class="community-sub">Discussions here train ZField's knowledge base automatically</div>
+    <button class="new-post-btn" onclick="openPostModal()">+ Share with community</button>
   </div>
   <div id="posts-list"></div>
   <div style="height:24px"></div>
@@ -289,46 +327,46 @@
 
 <!-- PROFILE SCREEN -->
 <div class="screen" id="screen-profile">
-  <div class="section-header" id="profile-section-farm">Your farm</div>
+  <div class="section-header">Your farm</div>
   <div class="profile-section">
     <div class="setting-row">
-      <div><div class="setting-label" id="profile-crop-label">Main crop</div></div>
-      <div class="setting-val">Maize, Groundnuts</div>
+      <div><div class="setting-label">Main crop</div></div>
+      <div class="setting-val" id="profile-crop-val">—</div>
     </div>
     <div class="setting-row">
-      <div><div class="setting-label" id="profile-district-label">District</div></div>
-      <div class="setting-val">Lilongwe</div>
+      <div><div class="setting-label">District</div></div>
+      <div class="setting-val" id="profile-district-val">—</div>
     </div>
     <div class="setting-row">
-      <div><div class="setting-label" id="profile-planted-label">Planting date</div></div>
-      <div class="setting-val">Nov 15, 2024</div>
+      <div><div class="setting-label">Planting date</div></div>
+      <div class="setting-val" id="profile-planted-val">—</div>
     </div>
     <div class="setting-row">
-      <div><div class="setting-label" id="profile-soil-label">Soil type</div></div>
-      <div class="setting-val">Sandy loam</div>
+      <div><div class="setting-label">Soil type</div></div>
+      <div class="setting-val" id="profile-soil-val">—</div>
     </div>
   </div>
-  <div class="section-header" id="profile-section-lang">Language settings</div>
+  <div class="section-header">Language settings</div>
   <div class="profile-section">
     <div class="setting-row">
-      <div><div class="setting-label" id="profile-ui-lang-label">App language</div><div class="setting-sub" id="profile-ui-lang-sub">Changes all text in the app</div></div>
+      <div><div class="setting-label">App language</div><div class="setting-sub">Changes all text in the app</div></div>
       <div class="setting-badge" id="profile-ui-lang-val">English</div>
     </div>
     <div class="setting-row">
-      <div><div class="setting-label" id="profile-chat-lang-label">Chat language</div><div class="setting-sub" id="profile-chat-lang-sub">ZField responds in this language</div></div>
+      <div><div class="setting-label">Chat language</div><div class="setting-sub">ZField responds in this language</div></div>
       <div class="setting-badge" id="profile-chat-lang-val">English</div>
     </div>
-    <button class="new-post-btn" style="margin-top:12px" onclick="openLangModal()" id="profile-change-lang-btn">Change language settings</button>
+    <button class="new-post-btn" style="margin-top:12px" onclick="openLangModal()">Change language settings</button>
   </div>
-  <div class="section-header" id="profile-section-app">About ZField</div>
+  <div class="section-header">About ZField</div>
   <div class="profile-section">
     <div class="setting-row">
       <div><div class="setting-label">Version</div></div>
       <div class="setting-val">1.0.0 beta</div>
     </div>
     <div class="setting-row">
-      <div><div class="setting-label" id="profile-offline-label">Works offline</div><div class="setting-sub" id="profile-offline-sub">After first load, works without internet</div></div>
-      <div class="setting-badge">Yes</div>
+      <div><div class="setting-label">AI model</div></div>
+      <div class="setting-val">LLaMA 3.3 70B via Groq</div>
     </div>
     <div class="setting-row">
       <div><div class="setting-label">Built by</div></div>
@@ -339,149 +377,29 @@
 </div>
 
 <script>
-// ===== TRANSLATIONS =====
+// ===== LANGUAGES =====
 const LANGS = {
-  en: { name: "English", flag: "🇬🇧", region: "Official language" },
-  ny: { name: "Chichewa", flag: "🇲🇼", region: "All of Malawi" },
-  tum: { name: "Chitumbuka", flag: "🇲🇼", region: "Northern Malawi" },
-  yao: { name: "Yao", flag: "🇲🇼", region: "Southern Malawi" },
-  lom: { name: "Lomwe", flag: "🇲🇼", region: "Southern Malawi" }
+  en:  { name: 'English',     flag: '🇬🇧', region: 'Official language' },
+  ny:  { name: 'Chichewa',    flag: '🇲🇼', region: 'All of Malawi' },
+  tum: { name: 'Chitumbuka',  flag: '🇲🇼', region: 'Northern Malawi' },
+  yao: { name: 'Yao',         flag: '🇲🇼', region: 'Southern Malawi' },
+  lom: { name: 'Lomwe',       flag: '🇲🇼', region: 'Southern Malawi' },
 };
 
-const T = {
-  en: {
-    topbar_sub: "by ZFutures",
-    tab_home: "Home", tab_chat: "Ask ZField", tab_community: "Community", tab_profile: "Profile",
-    home_greeting: "Good morning, Farmer", home_title: "Your field update for today",
-    home_alerts_title: "Alerts for your farm",
-    alert1_label: "Pest alert", alert1_text: "Fall Armyworm detected in Lilongwe districts. Scout your field at dawn — check leaf undersides for egg masses.",
-    alert2_label: "Recommendation", alert2_text: "Rain forecast in 3 days. Apply top-dressing fertilizer tomorrow morning for maximum uptake.",
-    alert3_label: "Market update", alert3_text: "Maize prices up 4.2% at ADMARC this week. Consider holding stock if storage allows.",
-    home_prices_title: "Market prices today",
-    chat_header_title: "Ask ZField", chat_header_sub: "Malawi farming knowledge base",
-    chat_lang_label_txt: "Chat in:", chat_placeholder: "Ask about your crops...",
-    community_title: "ZField Community", community_sub: "Discussions here train ZField's knowledge base automatically",
-    new_post_btn: "+ Share with community",
-    modal_title_ui: "Choose your language", modal_sub_ui: "Select app language and chat language separately",
-    modal_ui_label: "App language", modal_chat_label: "Chat language (talk to ZField)",
-    modal_apply_btn: "Apply language",
-    post_modal_title: "Share with the community", post_modal_sub: "Your post helps train ZField's AI",
-    post_submit_btn: "Post to community",
-    profile_section_farm: "Your farm", profile_section_lang: "Language settings", profile_section_app: "About ZField",
-    profile_crop_label: "Main crop", profile_district_label: "District", profile_planted_label: "Planting date", profile_soil_label: "Soil type",
-    profile_ui_lang_label: "App language", profile_ui_lang_sub: "Changes all text in the app",
-    profile_chat_lang_label: "Chat language", profile_chat_lang_sub: "ZField responds in this language",
-    profile_change_lang_btn: "Change language settings",
-    profile_offline_label: "Works offline", profile_offline_sub: "After first load, works without internet",
-    welcome_msg: "Moni! I am ZField, your farming advisor for Malawi. I know about local crops, soil types, pests, weather patterns, and market prices. Ask me anything about your farm.",
-    rag_badge: "Trains AI"
-  },
-  ny: {
-    topbar_sub: "ndi ZFutures",
-    tab_home: "Kwanu", tab_chat: "Funsani ZField", tab_community: "Gulu", tab_profile: "Mbiri Yanga",
-    home_greeting: "Mwauka bwanji, Mlimi", home_title: "Nkhani ya munda wanu lero",
-    home_alerts_title: "Malero a munda wanu",
-    alert1_label: "Chiwopsezo cha tizilombo", alert1_text: "Fall Armyworm apezeka m'madera a Lilongwe. Onani munda wanu mmawa — onani pansi pa masamba.",
-    alert2_label: "Uphungu", alert2_text: "Mvula ilipo mu masiku atatu. Yikani feletilaiza mawa mmawa kuti chimanga chikule bwino.",
-    alert3_label: "Nkhani ya msika", alert3_text: "Mitengo ya chimanga yakhwima 4.2% ku ADMARC sabata ino.",
-    home_prices_title: "Mitengo ya msika lero",
-    chat_header_title: "Funsani ZField", chat_header_sub: "Chidziwitso cha ulimi wa Malawi",
-    chat_lang_label_txt: "Lankhulani m'chinenero:", chat_placeholder: "Funsani za mbewu zanu...",
-    community_title: "Gulu la ZField", community_sub: "Ziyankhulo zanu zimaphunzitsa ZField zodziwa",
-    new_post_btn: "+ Tumizani ku gulu",
-    modal_title_ui: "Sankhani chinenero", modal_sub_ui: "Sankhani chinenero cha app ndi cha kuyankha mosiyana",
-    modal_ui_label: "Chinenero cha app", modal_chat_label: "Chinenero cha kuyankha (kufunsa ZField)",
-    modal_apply_btn: "Sungani chinenero",
-    post_modal_title: "Tumizani ku gulu", post_modal_sub: "Zolemba zanu zimaphunzitsa AI ya ZField",
-    post_submit_btn: "Tumizani ku gulu",
-    profile_section_farm: "Munda wanu", profile_section_lang: "Zinenero", profile_section_app: "Za ZField",
-    profile_crop_label: "Mbewu yayikulu", profile_district_label: "Dera", profile_planted_label: "Tsiku lomera", profile_soil_label: "Mtundu wa dothi",
-    profile_ui_lang_label: "Chinenero cha app", profile_ui_lang_sub: "Chisakaniza zolemba zonse m'app",
-    profile_chat_lang_label: "Chinenero cha kuyankha", profile_chat_lang_sub: "ZField iyankha m'chinenero ichi",
-    profile_change_lang_btn: "Sinthani zinenero",
-    profile_offline_label: "Ikugwira ntchito popanda intaneti", profile_offline_sub: "Pambuyo pa kutsitsa kwoyamba",
-    welcome_msg: "Moni! Ine ndine ZField, wothandiza ulimi wa ku Malawi. Ndikudziwa za mbewu, dothi, tizilombo, nyengo, ndi mitengo. Funsani chilichonse za munda wanu.",
-    rag_badge: "Phunzitsa AI"
-  },
-  tum: {
-    topbar_sub: "na ZFutures",
-    tab_home: "Kunyumba", tab_chat: "Fwani ZField", tab_community: "Gulu", tab_profile: "Mbiri Yane",
-    home_greeting: "Mwauka bwino, Mlimi", home_title: "Malipoti gha munda winu lero",
-    home_alerts_title: "Malero gha munda winu",
-    alert1_label: "Mawu gha tizilombo", alert1_text: "Fall Armyworm wakusangika ku Lilongwe. Onani munda winu mulenji — onani pansi pa maluvi.",
-    alert2_label: "Luso", alert2_text: "Mvula ikhalapo mu masiku ghitatu. Nkhani feletilaiza mawa uluchezu kuti chimanga chikule.",
-    alert3_label: "Malipoti gha msika", alert3_text: "Mitengo ya chimanga yakhwima 4.2% ku ADMARC sabata iyi.",
-    home_prices_title: "Mitengo ya msika lero",
-    chat_header_title: "Fwani ZField", chat_header_sub: "Chidziwitso cha ulimi wa Malawi",
-    chat_lang_label_txt: "Yowoyani mu:", chat_placeholder: "Fwani za munda winu...",
-    community_title: "Gulu la ZField", community_sub: "Mazumbanane ghinu ghiphunzitsa ZField",
-    new_post_btn: "+ Tumizani ku gulu",
-    modal_title_ui: "Sankhani chinenero", modal_sub_ui: "Sankhani chinenero cha app na cha kuyankha",
-    modal_ui_label: "Chinenero cha app", modal_chat_label: "Chinenero cha kuyankha",
-    modal_apply_btn: "Sungani chinenero",
-    post_modal_title: "Tumizani ku gulu", post_modal_sub: "Zolemba zinu ziphunzitsa AI ya ZField",
-    post_submit_btn: "Tumizani",
-    profile_section_farm: "Munda winu", profile_section_lang: "Zinenero", profile_section_app: "Za ZField",
-    profile_crop_label: "Mbewu yikuru", profile_district_label: "Dera", profile_planted_label: "Tsiku lomera", profile_soil_label: "Mtundu wa dothi",
-    profile_ui_lang_label: "Chinenero cha app", profile_ui_lang_sub: "Chisakaniza zolemba zose",
-    profile_chat_lang_label: "Chinenero cha kuyankha", profile_chat_lang_sub: "ZField iyankha mu chinenero ichi",
-    profile_change_lang_btn: "Sinthani zinenero",
-    profile_offline_label: "Ikugwira ntchito popanda intaneti", profile_offline_sub: "Pambuyo pa kutsitsa kwoyamba",
-    welcome_msg: "Moni! Nkhani ine ndi ZField, wolipira ulimi wa ku Malawi. Phunzirani chilichonse pazindu za ulimi.",
-    rag_badge: "Phunzitsa AI"
-  },
-  yao: { name:"Yao",
-    topbar_sub: "na ZFutures", tab_home: "Kwakwetu", tab_chat: "Ulamuse ZField", tab_community: "Gulu", tab_profile: "Mbili Yangu",
-    home_greeting: "Muamuke, Mlimi", home_title: "Habari za shamba lako leo",
-    home_alerts_title: "Makabilo ga shamba lako",
-    alert1_label: "Tizo la wadudu", alert1_text: "Fall Armyworm wapata ku Lilongwe. Angalia shamba lako asubuhi — angalia chini ya majani.",
-    alert2_label: "Ushauri", alert2_text: "Mvua inakuja siku tatu. Weka mbolea kesho asubuhi ili nafaka ikue vizuri.",
-    alert3_label: "Habari za soko", alert3_text: "Bei ya mahindi imepanda 4.2% ADMARC wiki hii.",
-    home_prices_title: "Bei za soko leo",
-    chat_header_title: "Ulamuse ZField", chat_header_sub: "Maarifa ya kilimo cha Malawi",
-    chat_lang_label_txt: "Zungumza kwa:", chat_placeholder: "Uliza kuhusu mazao yako...",
-    community_title: "Jamii ya ZField", community_sub: "Mazungumzo yako yanafundisha ZField",
-    new_post_btn: "+ Shiriki na jamii",
-    modal_title_ui: "Chagua lugha", modal_sub_ui: "Chagua lugha ya app na ya mazungumzo",
-    modal_ui_label: "Lugha ya app", modal_chat_label: "Lugha ya mazungumzo na ZField",
-    modal_apply_btn: "Tumia lugha",
-    post_modal_title: "Shiriki na jamii", post_modal_sub: "Machapisho yako yanafundisha AI ya ZField",
-    post_submit_btn: "Chapisha",
-    profile_section_farm: "Shamba lako", profile_section_lang: "Mipangilio ya lugha", profile_section_app: "Kuhusu ZField",
-    profile_crop_label: "Zao kuu", profile_district_label: "Wilaya", profile_planted_label: "Tarehe ya kupanda", profile_soil_label: "Aina ya udongo",
-    profile_ui_lang_label: "Lugha ya app", profile_ui_lang_sub: "Inabadilisha maandishi yote",
-    profile_chat_lang_label: "Lugha ya mazungumzo", profile_chat_lang_sub: "ZField inajibu kwa lugha hii",
-    profile_change_lang_btn: "Badilisha lugha",
-    profile_offline_label: "Inafanya kazi bila mtandao", profile_offline_sub: "Baada ya kupakua mara ya kwanza",
-    welcome_msg: "Karibu! Mimi ni ZField, mshauri wako wa kilimo Malawi. Uliza chochote kuhusu shamba lako.",
-    rag_badge: "Fundisha AI"
-  },
-  lom: {
-    topbar_sub: "ndi ZFutures", tab_home: "Kwanu", tab_chat: "Funa ZField", tab_community: "Gulu", tab_profile: "Mbiri Yanga",
-    home_greeting: "Mukajira, Mlimi", home_title: "Nkhani ya munda wako lero",
-    home_alerts_title: "Malero a munda wako",
-    alert1_label: "Chiwopsezo cha tizilombo", alert1_text: "Fall Armyworm apezeka. Onani munda mmawa — onani pansi pa masamba.",
-    alert2_label: "Uphungu", alert2_text: "Mvula ilipo mu masiku atatu. Yikani feletilaiza mawa mmawa.",
-    alert3_label: "Nkhani ya msika", alert3_text: "Mitengo ya chimanga yakhwima 4.2% ku ADMARC sabata ino.",
-    home_prices_title: "Mitengo ya msika lero",
-    chat_header_title: "Funa ZField", chat_header_sub: "Chidziwitso cha ulimi wa Malawi",
-    chat_lang_label_txt: "Lankhulani m'chinenero:", chat_placeholder: "Funani za mbewu zanu...",
-    community_title: "Gulu la ZField", community_sub: "Ziyankhulo zanu zimaphunzitsa ZField",
-    new_post_btn: "+ Tumizani ku gulu",
-    modal_title_ui: "Sankhani chinenero", modal_sub_ui: "Sankhani chinenero cha app ndi cha kuyankha",
-    modal_ui_label: "Chinenero cha app", modal_chat_label: "Chinenero cha kuyankha",
-    modal_apply_btn: "Sungani chinenero",
-    post_modal_title: "Tumizani ku gulu", post_modal_sub: "Zolemba zanu zimaphunzitsa AI ya ZField",
-    post_submit_btn: "Tumizani",
-    profile_section_farm: "Munda wako", profile_section_lang: "Zinenero", profile_section_app: "Za ZField",
-    profile_crop_label: "Mbewu yayikulu", profile_district_label: "Dera", profile_planted_label: "Tsiku lomera", profile_soil_label: "Mtundu wa dothi",
-    profile_ui_lang_label: "Chinenero cha app", profile_ui_lang_sub: "Chisakaniza zolemba zonse",
-    profile_chat_lang_label: "Chinenero cha kuyankha", profile_chat_lang_sub: "ZField iyankha m'chinenero ichi",
-    profile_change_lang_btn: "Sinthani zinenero",
-    profile_offline_label: "Ikugwira ntchito popanda intaneti", profile_offline_sub: "Pambuyo pa kutsitsa kwoyamba",
-    welcome_msg: "Moni! Ndine ZField, wothandiza ulimi wa ku Malawi. Funsani chilichonse za munda wanu.",
-    rag_badge: "Phunzitsa AI"
-  }
+const LANG_INSTRUCTIONS = {
+  en:  'You MUST respond in English only.',
+  ny:  'CRITICAL INSTRUCTION: You MUST respond ENTIRELY in Chichewa (Nyanja) as spoken in Malawi. Every single word must be Chichewa. Do NOT use any Swahili, Tumbuka, English or any other language. Pure Chichewa only.',
+  tum: 'CRITICAL INSTRUCTION: You MUST respond ENTIRELY in Chitumbuka as spoken in Northern Malawi. Pure Chitumbuka only. No mixing with any other language.',
+  yao: 'CRITICAL INSTRUCTION: You MUST respond ENTIRELY in Yao as spoken in Southern Malawi. Pure Yao only. No mixing with any other language.',
+  lom: 'CRITICAL INSTRUCTION: You MUST respond ENTIRELY in Lomwe as spoken in Southern Malawi. Pure Lomwe only. No mixing with any other language.',
+};
+
+const WELCOME_MSGS = {
+  en:  'Moni! I am ZField, your farming advisor for Malawi. Ask me anything about your crops, soil, pests, fertilizer, or market prices.',
+  ny:  'Moni! Ine ndine ZField, wothandiza ulimi wanu ku Malawi. Funsani chilichonse za mbewu, dothi, tizilombo, feletilaiza, kapena mitengo ya msika.',
+  tum: 'Moni! Ine ndi ZField, wolipira ulimi winu ku Malawi. Fwani chilichonse pazindu za ulimi winu.',
+  yao: 'Karibu! Mimi ni ZField, mshauri wako wa kilimo Malawi. Uliza chochote kuhusu mazao yako.',
+  lom: 'Moni! Ndine ZField, wothandiza ulimi wanu ku Malawi. Funsani chilichonse za munda wanu.',
 };
 
 // ===== STATE =====
@@ -490,138 +408,93 @@ let chatLang = 'en';
 let pendingUiLang = 'en';
 let pendingChatLang = 'en';
 let chatHistory = [];
+let currentPhotoBase64 = null;
+let currentPhotoType = 'image/jpeg';
 
-// ===== COMMUNITY DATA =====
-let posts = [
-  { id:1, author:"Grace Phiri", initials:"GP", location:"Lilongwe South", time:"2h ago", text:"My maize leaves are turning yellow at the tips from the top down. Soil is sandy loam. What deficiency is this?", tags:["Maize","Disease"], likes:12, liked:false, rag:true },
-  { id:2, author:"John Banda", initials:"JB", location:"Kasungu", time:"5h ago", text:"Good results with intercropping pigeon peas between maize rows this season. The pigeon peas fixed nitrogen and maize yield was 30% higher. Try it!", tags:["Maize","Legumes","Tip"], likes:34, liked:false, rag:true },
-  { id:3, author:"Miriam Tembo", initials:"MT", location:"Mchinji", time:"1d ago", text:"Fall Armyworm pressure is very high in my area. Using a mix of neem extract and wood ash has helped reduce damage without buying expensive chemicals.", tags:["Pest","Organic"], likes:28, liked:false, rag:true },
-  { id:4, author:"Peter Kachingwe", initials:"PK", location:"Ntchisi", time:"2d ago", text:"What is the best time to apply CAN fertilizer for maize in the Central Region? My extension worker is not available.", tags:["Fertilizer","Maize"], likes:9, liked:false, rag:false }
-];
+// ===== FARM PROFILE =====
+const profile = JSON.parse(localStorage.getItem('zfield_profile') || '{}');
 
-// ===== APPLY LANGUAGE =====
-function t(key) { return (T[uiLang] && T[uiLang][key]) || T.en[key] || key; }
+function loadProfile() {
+  const cropNames = { maize:'Maize', groundnuts:'Groundnuts', soybeans:'Soybeans', beans:'Beans', cassava:'Cassava', 'irish-potatoes':'Irish Potatoes', tomatoes:'Tomatoes', 'sweet-potatoes':'Sweet Potatoes', vegetables:'Vegetables' };
+  const soilNames = { sandy:'Sandy soil', loam:'Loam soil', clay:'Clay soil', 'black-cotton':'Black cotton soil', 'not-sure':'Not confirmed' };
 
-function applyTranslations() {
-  const ids = ['topbar-sub','tab-home-label','tab-chat-label','tab-community-label','tab-profile-label',
-    'home-greeting','home-title','home-alerts-title','alert1-label','alert1-text','alert2-label','alert2-text',
-    'alert3-label','alert3-text','home-prices-title','chat-header-title','chat-header-sub','chat-lang-label-txt',
-    'community-title','community-sub','new-post-btn','modal-title-ui','modal-sub-ui','modal-ui-label',
-    'modal-chat-label','modal-apply-btn','post-modal-title','post-modal-sub','post-submit-btn',
-    'profile-section-farm','profile-section-lang','profile-section-app','profile-crop-label',
-    'profile-district-label','profile-planted-label','profile-soil-label','profile-ui-lang-label',
-    'profile-ui-lang-sub','profile-chat-lang-label','profile-chat-lang-sub','profile-change-lang-btn',
-    'profile-offline-label','profile-offline-sub'];
-  
-  ids.forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = t(id.replace(/-/g,'_').replace('label_txt','label_txt'));
-  });
-  
-  // manual keys that don't match id pattern
-  document.getElementById('topbar-sub').textContent = t('topbar_sub');
-  document.getElementById('tab-home-label').textContent = t('tab_home');
-  document.getElementById('tab-chat-label').textContent = t('tab_chat');
-  document.getElementById('tab-community-label').textContent = t('tab_community');
-  document.getElementById('tab-profile-label').textContent = t('tab_profile');
-  document.getElementById('home-greeting').textContent = t('home_greeting');
-  document.getElementById('home-title').textContent = t('home_title');
-  document.getElementById('home-alerts-title').textContent = t('home_alerts_title');
-  document.getElementById('alert1-label').textContent = t('alert1_label');
-  document.getElementById('alert1-text').textContent = t('alert1_text');
-  document.getElementById('alert2-label').textContent = t('alert2_label');
-  document.getElementById('alert2-text').textContent = t('alert2_text');
-  document.getElementById('alert3-label').textContent = t('alert3_label');
-  document.getElementById('alert3-text').textContent = t('alert3_text');
-  document.getElementById('home-prices-title').textContent = t('home_prices_title');
-  document.getElementById('chat-header-title').textContent = t('chat_header_title');
-  document.getElementById('chat-header-sub').textContent = t('chat_header_sub');
-  document.getElementById('chat-lang-label-txt').textContent = t('chat_lang_label_txt');
-  document.getElementById('chat-input').placeholder = t('chat_placeholder');
-  document.getElementById('community-title').textContent = t('community_title');
-  document.getElementById('community-sub').textContent = t('community_sub');
-  document.getElementById('new-post-btn').textContent = t('new_post_btn');
-  document.getElementById('modal-title-ui').textContent = t('modal_title_ui');
-  document.getElementById('modal-sub-ui').textContent = t('modal_sub_ui');
-  document.getElementById('modal-ui-label').textContent = t('modal_ui_label');
-  document.getElementById('modal-chat-label').textContent = t('modal_chat_label');
-  document.getElementById('modal-apply-btn').textContent = t('modal_apply_btn');
-  document.getElementById('post-modal-title').textContent = t('post_modal_title');
-  document.getElementById('post-modal-sub').textContent = t('post_modal_sub');
-  document.getElementById('post-submit-btn').textContent = t('post_submit_btn');
-  document.getElementById('profile-crop-label').textContent = t('profile_crop_label');
-  document.getElementById('profile-district-label').textContent = t('profile_district_label');
-  document.getElementById('profile-planted-label').textContent = t('profile_planted_label');
-  document.getElementById('profile-soil-label').textContent = t('profile_soil_label');
-  document.getElementById('profile-ui-lang-label').textContent = t('profile_ui_lang_label');
-  document.getElementById('profile-ui-lang-sub').textContent = t('profile_ui_lang_sub');
-  document.getElementById('profile-chat-lang-label').textContent = t('profile_chat_lang_label');
-  document.getElementById('profile-chat-lang-sub').textContent = t('profile_chat_lang_sub');
-  document.getElementById('profile-change-lang-btn').textContent = t('profile_change_lang_btn');
-  document.getElementById('profile-offline-label').textContent = t('profile_offline_label');
-  document.getElementById('profile-offline-sub').textContent = t('profile_offline_sub');
-
-  // Profile badges
-  document.getElementById('profile-ui-lang-val').textContent = LANGS[uiLang].name;
-  document.getElementById('profile-chat-lang-val').textContent = LANGS[chatLang].name;
-  
-  // Top bar lang button
-  document.getElementById('lang-flag').textContent = LANGS[uiLang].flag;
-  document.getElementById('lang-label').textContent = LANGS[uiLang].name;
-
-  // Chat lang pills
-  renderChatLangPills();
-  renderPosts();
+  if (profile.crop) document.getElementById('profile-crop-val').textContent = cropNames[profile.crop] || profile.crop;
+  if (profile.district) document.getElementById('profile-district-val').textContent = profile.district;
+  if (profile.soilType) document.getElementById('profile-soil-val').textContent = soilNames[profile.soilType] || profile.soilType;
+  if (profile.plantingDate) {
+    const d = new Date(profile.plantingDate);
+    const weeks = Math.max(0, Math.floor((new Date() - d) / 604800000));
+    document.getElementById('profile-planted-val').textContent = d.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' }) + ' · Week ' + weeks;
+    document.getElementById('home-week').textContent = 'Week ' + weeks;
+  }
+  if (profile.language) { chatLang = profile.language; uiLang = profile.language; }
+  if (profile.weather) {
+    document.getElementById('home-temp').textContent = profile.weather.temp + '°C';
+    const rain = profile.weather.dailyRain;
+    if (rain && rain.length > 2) {
+      const nextRain = rain.slice(1).findIndex(r => r > 1);
+      document.getElementById('home-rain').textContent = nextRain >= 0 ? 'Rain in ' + (nextRain + 1) + 'd' : 'Dry week';
+    }
+  }
+  if (profile.district) document.getElementById('home-greeting').textContent = 'Your farm · ' + profile.district;
 }
 
 // ===== LANGUAGE MODAL =====
 function renderLangModal() {
-  const uiContainer = document.getElementById('ui-lang-options');
-  const chatContainer = document.getElementById('chat-lang-options-modal');
-  uiContainer.innerHTML = '';
-  chatContainer.innerHTML = '';
-  Object.entries(LANGS).forEach(([code, lang]) => {
-    uiContainer.innerHTML += `<div class="lang-option ${pendingUiLang===code?'active':''}" onclick="selectUiLang('${code}')">
-      <div class="lang-option-name">${lang.flag} ${lang.name}</div>
-      <div class="lang-option-region">${lang.region}</div>
-    </div>`;
-    chatContainer.innerHTML += `<div class="lang-option ${pendingChatLang===code?'active':''}" onclick="selectChatLang('${code}')">
-      <div class="lang-option-name">${lang.flag} ${lang.name}</div>
-      <div class="lang-option-region">${lang.region}</div>
-    </div>`;
+  ['ui-lang-options', 'chat-lang-options-modal'].forEach((containerId, idx) => {
+    const lang = idx === 0 ? pendingUiLang : pendingChatLang;
+    document.getElementById(containerId).innerHTML = Object.entries(LANGS).map(([code, l]) =>
+      `<div class="lang-option ${lang === code ? 'active' : ''}" onclick="${idx === 0 ? 'selectUiLang' : 'selectChatLang'}('${code}')">
+        <div class="lang-option-name">${l.flag} ${l.name}</div>
+        <div class="lang-option-region">${l.region}</div>
+      </div>`
+    ).join('');
   });
 }
+
 function openLangModal() { pendingUiLang = uiLang; pendingChatLang = chatLang; renderLangModal(); document.getElementById('lang-modal').classList.add('open'); }
 function closeLangModal(e) { if (!e || e.target === document.getElementById('lang-modal')) document.getElementById('lang-modal').classList.remove('open'); }
 function selectUiLang(code) { pendingUiLang = code; renderLangModal(); }
 function selectChatLang(code) { pendingChatLang = code; renderLangModal(); }
-function applyLanguage() { uiLang = pendingUiLang; chatLang = pendingChatLang; closeLangModal(); applyTranslations(); }
 
-// ===== CHAT LANG PILLS =====
-function renderChatLangPills() {
-  const c = document.getElementById('chat-lang-pills');
-  c.innerHTML = '';
-  Object.entries(LANGS).forEach(([code, lang]) => {
-    c.innerHTML += `<span class="lang-pill ${chatLang===code?'active':''}" onclick="setChatLang('${code}')">${lang.flag} ${lang.name}</span>`;
-  });
+function applyLanguage() {
+  uiLang = pendingUiLang;
+  chatLang = pendingChatLang;
+  closeLangModal();
+  document.getElementById('lang-flag').textContent = LANGS[uiLang].flag;
+  document.getElementById('lang-label').textContent = LANGS[uiLang].name;
+  document.getElementById('profile-ui-lang-val').textContent = LANGS[uiLang].name;
+  document.getElementById('profile-chat-lang-val').textContent = LANGS[chatLang].name;
+  renderChatLangPills();
 }
-function setChatLang(code) { chatLang = code; renderChatLangPills(); document.getElementById('profile-chat-lang-val').textContent = LANGS[code].name; }
+
+function renderChatLangPills() {
+  document.getElementById('chat-lang-pills').innerHTML = Object.entries(LANGS).map(([code, l]) =>
+    `<span class="lang-pill ${chatLang === code ? 'active' : ''}" onclick="setChatLang('${code}')">${l.flag} ${l.name}</span>`
+  ).join('');
+}
+
+function setChatLang(code) {
+  chatLang = code;
+  renderChatLangPills();
+  document.getElementById('profile-chat-lang-val').textContent = LANGS[code].name;
+}
 
 // ===== TABS =====
 function showTab(tab) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.getElementById('screen-'+tab).classList.add('active');
-  document.getElementById('tab-'+tab).classList.add('active');
+  document.getElementById('screen-' + tab).classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
 }
 
 // ===== CHAT =====
 function addMessage(role, text) {
   const msgs = document.getElementById('messages');
-  const now = new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   const div = document.createElement('div');
   div.className = 'msg ' + role;
-  div.innerHTML = `<div class="msg-bubble">${text.replace(/\n/g,'<br>')}</div><div class="msg-time">${now}</div>`;
+  div.innerHTML = `<div class="msg-bubble">${text.replace(/\n/g, '<br>')}</div><div class="msg-time">${now}</div>`;
   msgs.appendChild(div);
   msgs.scrollTop = msgs.scrollHeight;
 }
@@ -634,38 +507,38 @@ function showTyping() {
   msgs.appendChild(div);
   msgs.scrollTop = msgs.scrollHeight;
 }
+
 function hideTyping() { const t = document.getElementById('typing'); if (t) t.remove(); }
 
 async function sendMessage() {
   const input = document.getElementById('chat-input');
   const text = input.value.trim();
   if (!text) return;
-  input.value = ''; input.style.height = 'auto';
+  input.value = '';
+  input.style.height = 'auto';
   addMessage('user', text);
   chatHistory.push({ role: 'user', content: text });
   showTyping();
 
-  const langInstructions = {
-  en: 'Respond in English only.',
-  ny: 'IMPORTANT: You MUST respond ONLY in Chichewa (Nyanja) as spoken in Malawi. Do NOT mix in Swahili, Tumbuka, or any other language. Pure Chichewa only.',
-  tum: 'IMPORTANT: You MUST respond ONLY in Chitumbuka as spoken in Northern Malawi. No mixing with other languages.',
-  yao: 'IMPORTANT: You MUST respond ONLY in Yao as spoken in Southern Malawi. No mixing.',
-  lom: 'IMPORTANT: You MUST respond ONLY in Lomwe as spoken in Southern Malawi. No mixing.',
-};
+  // Build context from farm profile
+  const farmContext = profile.crop ? `The farmer grows ${profile.crop} in ${profile.district || 'Malawi'}, ${profile.soilType ? 'soil type: ' + profile.soilType : ''}, ${profile.plantingDate ? 'planted: ' + profile.plantingDate : ''}.` : '';
 
-const langInstruction = langInstructions[chatLang] || langInstructions.en;
-
-  const systemPrompt = `You are ZField, a precision agricultural advisor for smallholder farmers in Malawi, Africa. You have deep knowledge of:
+  const systemPrompt = `You are ZField, a precision agricultural advisor for smallholder farmers in Malawi, Africa.
+You have deep knowledge of:
 - Local Malawi crops: maize, groundnuts, soybeans, beans, cassava, sweet potatoes, vegetables, tobacco
 - Malawi soil types: sandy loam, clay soil, red clay, black clay
 - Local pests and diseases: Fall Armyworm, Grey Leaf Spot, Northern Corn Leaf Blight, Stalk Borer
 - Local fertilizers: CAN, Urea, D Compound, NPK, basal and top-dressing timing
 - Malawi weather patterns, rainy season (Nov-Apr), dry season
-- ADMARC market prices, local markets
+- ADMARC market prices, local markets across Malawi
 - Smallholder context: limited budget, organic alternatives, locally available inputs
-- Malawi districts and their agricultural conditions
-${langInstruction}
-Keep responses practical, specific, and actionable. Be warm and encouraging.`;
+- All 28 Malawi districts and their agricultural conditions
+
+${farmContext}
+
+Keep responses practical, specific, and actionable. Be warm and encouraging.
+
+${LANG_INSTRUCTIONS[chatLang]}`;
 
   try {
     const response = await fetch('/api/chat', {
@@ -673,95 +546,171 @@ Keep responses practical, specific, and actionable. Be warm and encouraging.`;
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         messages: chatHistory,
-        system: systemPrompt
-      })
+        system: systemPrompt,
+      }),
     });
+
     const data = await response.json();
     hideTyping();
 
     if (!response.ok) {
-      addMessage('bot', 'Sorry, something went wrong: ' + (data.error || 'Unknown error'));
+      addMessage('bot', 'Error: ' + (data.error || 'Something went wrong. Please try again.'));
       return;
     }
 
-    const reply = data.text || 'Sorry, I could not get a response.';
+    const reply = data.text || 'Sorry, no response received.';
     chatHistory.push({ role: 'assistant', content: reply });
     addMessage('bot', reply);
-    addToRAG(text, reply);
 
   } catch (e) {
     hideTyping();
     addMessage('bot', 'Connection error. Please check your internet and try again.');
   }
 }
-function addToRAG(question, answer) {
-  // In production: POST to /api/rag/ingest with question+answer
-  console.log('[RAG] New Q&A added to training pipeline:', question.substring(0,50));
-}
 
 function handleKey(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } }
 function autoResize(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 100) + 'px'; }
 
+// ===== DIAGNOSE =====
+function handlePhotoUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  currentPhotoType = file.type || 'image/jpeg';
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const base64Full = e.target.result;
+    currentPhotoBase64 = base64Full.split(',')[1];
+    document.getElementById('preview-img').src = base64Full;
+    document.getElementById('diagnose-preview').style.display = 'block';
+    document.getElementById('diagnose-btn').style.display = 'block';
+    document.getElementById('diagnose-result').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+async function runDiagnosis() {
+  if (!currentPhotoBase64) return;
+  const btn = document.getElementById('diagnose-btn');
+  btn.textContent = 'Analysing your crop...';
+  btn.disabled = true;
+  document.getElementById('diagnose-result').style.display = 'none';
+
+  try {
+    const response = await fetch('/api/diagnose', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        image: currentPhotoBase64,
+        mediaType: currentPhotoType,
+        system: `You are ZField crop diagnosis AI for Malawi farmers. ${LANG_INSTRUCTIONS[chatLang]}`,
+      }),
+    });
+
+    const data = await response.json();
+    btn.textContent = 'Diagnose this crop';
+    btn.disabled = false;
+
+    if (!response.ok) {
+      alert('Diagnosis failed: ' + (data.error || 'Unknown error'));
+      return;
+    }
+
+    showDiagnosisResult(data);
+
+  } catch (e) {
+    btn.textContent = 'Diagnose this crop';
+    btn.disabled = false;
+    alert('Connection error. Please try again.');
+  }
+}
+
+function showDiagnosisResult(data) {
+  const result = document.getElementById('diagnose-result');
+  const severityClass = { high: 'severity-high', medium: 'severity-medium', low: 'severity-low' }[data.severity] || 'severity-medium';
+  const treatments = (data.treatments || []).map((t, i) =>
+    `<div class="result-treatment"><div class="treatment-num">${i + 1}</div><div>${t}</div></div>`
+  ).join('');
+
+  result.innerHTML = `
+    <div class="result-disease">${data.disease || 'Unknown condition'}</div>
+    <div class="result-crop">${data.crop || 'Crop'}</div>
+    <span class="result-severity ${severityClass}">${(data.severity || 'medium').toUpperCase()} SEVERITY</span>
+    <div class="result-desc">${data.description || ''}</div>
+    <div class="result-treatments-title">Treatment steps</div>
+    ${treatments}
+    <div class="result-confidence">Confidence: ${data.confidence || 0}%</div>
+  `;
+  result.style.display = 'block';
+}
+
 // ===== COMMUNITY =====
+let posts = [
+  { id:1, author:'Grace Phiri', initials:'GP', location:'Lilongwe South', time:'2h ago', text:'My maize leaves are turning yellow at the tips from the top down. Soil is sandy loam. What deficiency is this?', tags:['Maize','Disease'], likes:12, liked:false },
+  { id:2, author:'John Banda', initials:'JB', location:'Kasungu', time:'5h ago', text:'Good results with intercropping pigeon peas between maize rows this season. Yield was 30% higher. Try it!', tags:['Maize','Tip'], likes:34, liked:false },
+  { id:3, author:'Miriam Tembo', initials:'MT', location:'Mchinji', time:'1d ago', text:'Fall Armyworm pressure is very high. Using neem extract and wood ash has helped reduce damage without expensive chemicals.', tags:['Pest','Organic'], likes:28, liked:false },
+  { id:4, author:'Peter Kachingwe', initials:'PK', location:'Ntchisi', time:'2d ago', text:'What is the best time to apply CAN fertilizer for maize in the Central Region? My extension worker is not available.', tags:['Fertilizer','Maize'], likes:9, liked:false },
+];
+
 function renderPosts() {
-  const c = document.getElementById('posts-list');
-  c.innerHTML = posts.map(p => `
+  document.getElementById('posts-list').innerHTML = posts.map(p => `
     <div class="post-card">
       <div class="post-meta">
         <div class="post-avatar">${p.initials}</div>
-        <div>
-          <div class="post-author">${p.author}</div>
-          <div class="post-location">${p.location}</div>
-        </div>
+        <div><div class="post-author">${p.author}</div><div class="post-location">${p.location}</div></div>
         <div class="post-time">${p.time}</div>
-        ${p.rag ? `<span class="rag-badge">🧠 ${t('rag_badge')}</span>` : ''}
+        <span class="rag-badge">🧠 Trains AI</span>
       </div>
       <div class="post-text">${p.text}</div>
-      <div>${p.tags.map(tag=>`<span class="post-tag">${tag}</span>`).join('')}</div>
+      <div>${p.tags.map(tag => `<span class="post-tag">${tag}</span>`).join('')}</div>
       <div class="post-actions">
-        <span class="post-action ${p.liked?'liked':''}" onclick="likePost(${p.id})">👍 ${p.likes}</span>
-        <span class="post-action" onclick="replyToPost(${p.id}, '${p.author}')">💬 Reply</span>
+        <span class="post-action ${p.liked ? 'liked' : ''}" onclick="likePost(${p.id})">👍 ${p.likes}</span>
         <span class="post-action" onclick="askAboutPost(${p.id})">🌾 Ask ZField</span>
       </div>
     </div>
   `).join('');
 }
 
-function likePost(id) { const p = posts.find(x=>x.id===id); if(p){p.liked=!p.liked; p.likes+=p.liked?1:-1; renderPosts();} }
-function replyToPost(id, author) { showTab('chat'); document.getElementById('chat-input').value = `Re: ${author}'s post — `; document.getElementById('chat-input').focus(); }
-function askAboutPost(id) { 
-  const p = posts.find(x=>x.id===id); 
-  if(!p) return;
-  showTab('chat'); 
+function likePost(id) {
+  const p = posts.find(x => x.id === id);
+  if (p) { p.liked = !p.liked; p.likes += p.liked ? 1 : -1; renderPosts(); }
+}
+
+function askAboutPost(id) {
+  const p = posts.find(x => x.id === id);
+  if (!p) return;
+  showTab('chat');
   document.getElementById('chat-input').value = p.text;
   document.getElementById('chat-input').focus();
 }
 
 function openPostModal() { document.getElementById('post-modal').classList.add('open'); }
-function closePostModal(e) { if(!e || e.target===document.getElementById('post-modal')) { document.getElementById('post-modal').classList.remove('open'); document.getElementById('new-post-text').value=''; } }
+function closePostModal(e) {
+  if (!e || e.target === document.getElementById('post-modal')) {
+    document.getElementById('post-modal').classList.remove('open');
+    document.getElementById('new-post-text').value = '';
+  }
+}
+
 function submitPost() {
   const text = document.getElementById('new-post-text').value.trim();
   if (!text) return;
-  const newPost = {
-    id: posts.length+1, author:"You", initials:"YO", location:"Your farm",
-    time:"Just now", text, tags:["New"], likes:0, liked:false, rag:true
-  };
-  posts.unshift(newPost);
+  posts.unshift({ id: posts.length + 1, author: 'You', initials: 'YO', location: profile.district || 'Your farm', time: 'Just now', text, tags: ['New'], likes: 0, liked: false });
   renderPosts();
   closePostModal();
-  addToRAG(text, '');
 }
 
 // ===== INIT =====
 function init() {
-  applyTranslations();
+  loadProfile();
   renderChatLangPills();
   renderPosts();
-  // Welcome message
-  setTimeout(() => {
-    addMessage('bot', T[chatLang]?.welcome_msg || T.en.welcome_msg);
-  }, 400);
+  document.getElementById('lang-flag').textContent = LANGS[uiLang].flag;
+  document.getElementById('lang-label').textContent = LANGS[uiLang].name;
+  document.getElementById('profile-ui-lang-val').textContent = LANGS[uiLang].name;
+  document.getElementById('profile-chat-lang-val').textContent = LANGS[chatLang].name;
+  setTimeout(() => addMessage('bot', WELCOME_MSGS[chatLang] || WELCOME_MSGS.en), 400);
 }
+
 init();
 </script>
 </body>
