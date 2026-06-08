@@ -1,9 +1,8 @@
-export const config = {
-  api: {
-    bodyParser: {
-      sizeLimit: '8mb',
-    },
-  },
+// Model routing — best free model for each task
+const MODELS = {
+  chat: 'llama-3.3-70b-versatile',
+  vision: 'meta-llama/llama-4-scout-17b-16e-instruct',
+  fast: 'llama-3.1-8b-instant',  // fallback if 70B is rate limited
 };
 
 export default async function handler(req, res) {
@@ -11,54 +10,34 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  if (!process.env.ANTHROPIC_API_KEY) {
+  if (!process.env.GROQ_API_KEY) {
     return res.status(500).json({ error: 'API key not configured' });
   }
 
-  const { image, mediaType, system } = req.body;
-  if (!image) {
-    return res.status(400).json({ error: 'Missing image data' });
+  const { messages, system, model_preference } = req.body;
+  if (!messages || !Array.isArray(messages)) {
+    return res.status(400).json({ error: 'Missing messages array' });
   }
 
-  const supported = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
-  const imageMediaType = supported.includes(mediaType) ? mediaType : 'image/jpeg';
-
-  const systemPrompt = system || `You are ZField, an expert agricultural AI for African smallholder farmers.
-Diagnose crop diseases, pests, and deficiencies from photos.
-Respond ONLY with a valid JSON object, no other text before or after:
-{"disease":"disease or problem name","severity":"high|medium|low","crop":"crop name if identifiable else Unknown","description":"2-3 sentences describing what you see and the problem","treatments":["specific action 1","specific action 2","specific action 3","specific action 4"],"confidence":85}
-Use locally available treatments. If no disease is visible, give general care advice.`;
+  // Pick model — frontend can request 'fast' for simple queries
+  const model = MODELS[model_preference] || MODELS.chat;
 
   try {
-    const response = await fetch('https://api.anthropic.com/v1/messages', {
+    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-api-key': process.env.ANTHROPIC_API_KEY,
-        'anthropic-version': '2023-06-01',
+        'Authorization': `Bearer ${process.env.GROQ_API_KEY}`,
       },
       body: JSON.stringify({
-        model: 'claude-haiku-4-5-20251001',  // cheapest vision model, keep this
-        max_tokens: 800,
-        system: systemPrompt,
+        model,
+        max_tokens: 1000,
         messages: [
           {
-            role: 'user',
-            content: [
-              {
-                type: 'image',
-                source: {
-                  type: 'base64',
-                  media_type: imageMediaType,
-                  data: image,
-                },
-              },
-              {
-                type: 'text',
-                text: 'Diagnose this crop photo. Reply with the JSON object only, no other text.',
-              },
-            ],
+            role: 'system',
+            content: system || 'You are ZField, an expert agricultural assistant for African smallholder farmers in Malawi. You understand local crops, soils, pests, and markets. Respond in the same language the farmer uses.',
           },
+          ...messages,
         ],
       }),
     });
@@ -66,37 +45,38 @@ Use locally available treatments. If no disease is visible, give general care ad
     const data = await response.json();
 
     if (!response.ok) {
-      console.error('Anthropic error:', JSON.stringify(data));
-      return res.status(response.status).json({ error: data.error?.message || 'Anthropic API error' });
+      // If rate limited on 70B, automatically fall back to 8B
+      if (data.error?.code === 'rate_limit_exceeded' && model === MODELS.chat) {
+        console.log('70B rate limited, falling back to 8B...');
+        const fallback = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${process.env.GROQ_API_KEY}`,
+          },
+          body: JSON.stringify({
+            model: MODELS.fast,
+            max_tokens: 1000,
+            messages: [
+              { role: 'system', content: system || 'You are ZField, an agricultural assistant for Malawi farmers.' },
+              ...messages,
+            ],
+          }),
+        });
+        const fallbackData = await fallback.json();
+        const fallbackText = fallbackData.choices[0].message.content.trim();
+        return res.status(200).json({ text: fallbackText, model_used: MODELS.fast });
+      }
+
+      console.error('Groq API error:', JSON.stringify(data));
+      return res.status(response.status).json({ error: data.error?.message || 'Groq API error' });
     }
 
-    const text = data.content
-      .map(b => b.text || '')
-      .join('')
-      .replace(/```json|```/g, '')
-      .trim();
-
-    try {
-      const parsed = JSON.parse(text);
-      return res.status(200).json(parsed);
-    } catch {
-      return res.status(200).json({
-        disease: 'Analysis Complete',
-        severity: 'medium',
-        crop: 'Unknown',
-        description: 'Photo received but could not be fully parsed. Try a clearer, well-lit close-up of the affected plant area.',
-        treatments: [
-          'Ensure the photo clearly shows the affected area — leaves, stem, or fruit',
-          'Try again in good natural lighting',
-          'Check for visible spots, lesions, wilting, or insects',
-          'Contact your nearest agricultural extension office for in-person help'
-        ],
-        confidence: 50
-      });
-    }
+    const text = data.choices[0].message.content.trim();
+    return res.status(200).json({ text, model_used: model });
 
   } catch (error) {
-    console.error('Diagnose function error:', error);
+    console.error('Chat function error:', error);
     return res.status(500).json({ error: error.message || 'Internal server error' });
   }
 }
