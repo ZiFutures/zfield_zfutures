@@ -1,3 +1,7 @@
+// Groq retires models. Change these in Vercel settings (GROQ_MODEL) without touching code.
+const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
+const FALLBACK_MODEL = process.env.GROQ_FALLBACK_MODEL || 'openai/gpt-oss-20b';
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -34,8 +38,8 @@ ${system || ''}`;
         'Authorization': `Bearer ${process.env.GROQ_API_KEY}`,
       },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
-        max_tokens: 1000,
+        model: MODEL,
+        max_tokens: 2000,
         messages: [
           {
             role: 'system',
@@ -57,8 +61,8 @@ ${system || ''}`;
             'Authorization': `Bearer ${process.env.GROQ_API_KEY}`,
           },
           body: JSON.stringify({
-            model: 'llama-3.1-8b-instant',
-            max_tokens: 1000,
+            model: FALLBACK_MODEL,
+            max_tokens: 2000,
             messages: [
               { role: 'system', content: finalSystem },
               ...messages,
@@ -66,15 +70,23 @@ ${system || ''}`;
           }),
         });
         const fallbackData = await fallback.json();
-        const fallbackText = fallbackData.choices[0].message.content.trim();
-        return res.status(200).json({ text: fallbackText, model_used: 'llama-3.1-8b-instant' });
+        const fallbackText = fallbackData.choices?.[0]?.message?.content?.trim();
+        if (!fallback.ok || !fallbackText) {
+          console.error('Groq fallback error:', JSON.stringify(fallbackData));
+          return res.status(503).json({ error: 'ZField is busy. Please try again in a minute.' });
+        }
+        return res.status(200).json({ text: fallbackText, model_used: FALLBACK_MODEL });
       }
       console.error('Groq API error:', JSON.stringify(data));
       return res.status(response.status).json({ error: data.error?.message || 'Groq API error' });
     }
 
-    const text = data.choices[0].message.content.trim();
-    return res.status(200).json({ text, model_used: 'llama-3.3-70b-versatile' });
+    const text = data.choices?.[0]?.message?.content?.trim();
+    if (!text) {
+      console.error('Groq empty reply:', JSON.stringify(data));
+      return res.status(502).json({ error: 'No answer this time. Please try again.' });
+    }
+    return res.status(200).json({ text, model_used: MODEL });
 
   } catch (error) {
     console.error('Chat function error:', error);
