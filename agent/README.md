@@ -28,6 +28,17 @@ Watch the lines that start with [turn ...]:
 
 Try it in Chichewa too, and try a question with no weather in it (does it skip the tool?).
 
+## Step 2, free practice on Groq
+
+Same tool, same loop, a different model (an open Llama model on Groq's free tier). Use this until Anthropic payment works.
+
+```
+$env:GROQ_API_KEY = "paste-key-here"
+node weather-agent-groq.mjs "Should I apply top-dressing fertilizer on my maize in Kasungu this week?"
+```
+
+The tool lives in weather-tool.mjs, and both agents use it. Only the model changes.
+
 ## What to change next
 
 Add a second tool, `crop_week`, that takes a planting date and returns the week of the crop. Add it to `tools`, add it to `runTool`, and ask a question that needs both.
