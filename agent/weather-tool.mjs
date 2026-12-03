@@ -13,6 +13,8 @@ const DISTRICTS = {
   chitipa: [-9.7, 33.2667],
 };
 
+export const DISTRICT_NAMES = Object.keys(DISTRICTS);
+
 export async function getWeather(district) {
   const key = String(district || "").trim().toLowerCase();
   const coords = DISTRICTS[key];

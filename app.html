@@ -254,24 +254,19 @@
       <div class="hero-stat-item"><div class="hero-stat-val" id="home-rain">--</div>Rain forecast</div>
     </div>
   </div>
-  <div class="section-title">Alerts for your farm</div>
-  <div class="alert-card warning">
-    <div class="alert-label">Pest alert</div>
-    <div class="alert-text">Fall Armyworm detected in Lilongwe districts. Scout your field at dawn — check leaf undersides for egg masses.</div>
-  </div>
+  <div class="section-title">For your farm this week</div>
   <div class="alert-card success">
-    <div class="alert-label">Recommendation</div>
-    <div class="alert-text">Rain forecast in 3 days. Apply top-dressing fertilizer tomorrow morning for maximum uptake. Soil moisture currently low — ideal absorption window.</div>
+    <div class="alert-label">Advice from this week's weather</div>
+    <div class="alert-text" id="home-advice">Checking the forecast for your farm...</div>
+    <div class="price-detail" id="home-advice-source" style="margin-top:6px"></div>
   </div>
-  <div class="alert-card info">
-    <div class="alert-label">Market update</div>
-    <div class="alert-text">Maize prices up 4.2% at ADMARC this week. Consider holding stock if your storage conditions allow.</div>
+  <div class="alert-card warning" id="home-season" style="display:none">
+    <div class="alert-label">Seasonal guidance</div>
+    <div class="alert-text" id="home-season-text"></div>
   </div>
-  <div class="section-title">Market prices today</div>
-  <div class="price-row"><div><div class="price-crop">🌽 Maize</div><div class="price-detail">ADMARC · 50kg bag</div></div><div style="text-align:right"><div class="price-val">MWK 45,000 <span class="up price-change">↑4.2%</span></div></div></div>
-  <div class="price-row"><div><div class="price-crop">🥜 Groundnuts</div><div class="price-detail">Local market · 50kg</div></div><div style="text-align:right"><div class="price-val">MWK 95,000 <span class="up price-change">↑1.1%</span></div></div></div>
-  <div class="price-row"><div><div class="price-crop">🫘 Soybeans</div><div class="price-detail">ADMARC · 50kg bag</div></div><div style="text-align:right"><div class="price-val">MWK 72,000 <span class="down price-change">↓0.8%</span></div></div></div>
-  <div class="price-row"><div><div class="price-crop">🍅 Tomatoes</div><div class="price-detail">Lilongwe market · crate</div></div><div style="text-align:right"><div class="price-val">MWK 18,000 <span class="up price-change">↑7.3%</span></div></div></div>
+  <div class="section-title" id="home-prices-title">Market prices</div>
+  <div id="home-prices"><div class="price-row"><div class="price-detail">Loading prices...</div></div></div>
+  <div class="price-detail" id="home-prices-source" style="padding:8px 16px"></div>
   <div style="height:24px"></div>
 </div>
 
@@ -279,7 +274,7 @@
 <div class="screen" id="screen-chat">
   <div class="chat-header">
     <div class="chat-header-title">Ask ZField</div>
-    <div class="chat-header-sub">Powered by LLaMA 3 · Malawi farming knowledge base</div>
+    <div class="chat-header-sub">AI farming advice · check doses with your extension worker</div>
     <div class="chat-lang-select">
       <span class="chat-lang-label">Chat in:</span>
       <div class="chat-lang-pills" id="chat-lang-pills"></div>
@@ -379,6 +374,7 @@
 <script>
 // ===== LANGUAGES =====
 const LANGS = {
+  auto: { name: 'My language', flag: '🗣️', region: 'Answers in the language you write in' },
   en:  { name: 'English',     flag: '🇬🇧', region: 'Official language' },
   ny:  { name: 'Chichewa',    flag: '🇲🇼', region: 'All of Malawi' },
   tum: { name: 'Chitumbuka',  flag: '🇲🇼', region: 'Northern Malawi' },
@@ -387,6 +383,7 @@ const LANGS = {
 };
 
 const LANG_INSTRUCTIONS = {
+  auto: 'Reply in the same language the farmer used in their latest message: English, Chichewa, Chitumbuka, Yao or Lomwe, as spoken in Malawi. Never switch to Swahili. If the message mixes languages, reply in the Malawian language they used.',
   en:  'You MUST respond in English only.',
   ny:  'CRITICAL INSTRUCTION: You MUST respond ENTIRELY in Chichewa (Nyanja) as spoken in Malawi. Every single word must be Chichewa. Do NOT use any Swahili, Tumbuka, English or any other language. Pure Chichewa only.',
   tum: 'CRITICAL INSTRUCTION: You MUST respond ENTIRELY in Chitumbuka as spoken in Northern Malawi. Pure Chitumbuka only. No mixing with any other language.',
@@ -395,18 +392,19 @@ const LANG_INSTRUCTIONS = {
 };
 
 const WELCOME_MSGS = {
-  en:  'Moni! I am ZField, your farming advisor for Malawi. Ask me anything about your crops, soil, pests, fertilizer, or market prices.',
+  auto: 'Moni! Ndine ZField. Funsani mu chilankhulo chanu, ndipo ndiyankha mu chilankhulo chomwecho.\nHello! I am ZField. Ask in your own language and I will answer in the same language.',
+  en:  'Hello! I am ZField, your farming advisor for Malawi. Ask me anything about your crops, soil, pests or fertilizer.',
   ny:  'Moni! Ine ndine ZField, wothandiza ulimi wanu ku Malawi. Funsani chilichonse za mbewu, dothi, tizilombo, feletilaiza, kapena mitengo ya msika.',
   tum: 'Moni! Ine ndi ZField, wolipira ulimi winu ku Malawi. Fwani chilichonse pazindu za ulimi winu.',
-  yao: 'Karibu! Mimi ni ZField, mshauri wako wa kilimo Malawi. Uliza chochote kuhusu mazao yako.',
+  yao: 'Hello! I am ZField. Write your question in Yao and I will answer in Yao.',
   lom: 'Moni! Ndine ZField, wothandiza ulimi wanu ku Malawi. Funsani chilichonse za munda wanu.',
 };
 
 // ===== STATE =====
 let uiLang = 'en';
-let chatLang = 'en';
+let chatLang = 'auto';
 let pendingUiLang = 'en';
-let pendingChatLang = 'en';
+let pendingChatLang = 'auto';
 let chatHistory = [];
 let currentPhotoBase64 = null;
 let currentPhotoType = 'image/jpeg';
@@ -427,15 +425,8 @@ function loadProfile() {
     document.getElementById('profile-planted-val').textContent = d.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' }) + ' · Week ' + weeks;
     document.getElementById('home-week').textContent = 'Week ' + weeks;
   }
-  if (profile.language) { chatLang = profile.language; uiLang = profile.language; }
-  if (profile.weather) {
-    document.getElementById('home-temp').textContent = profile.weather.temp + '°C';
-    const rain = profile.weather.dailyRain;
-    if (rain && rain.length > 2) {
-      const nextRain = rain.slice(1).findIndex(r => r > 1);
-      document.getElementById('home-rain').textContent = nextRain >= 0 ? 'Rain in ' + (nextRain + 1) + 'd' : 'Dry week';
-    }
-  }
+  // The chat answers in the language the farmer writes in; the saved language is for the screens and advice.
+  if (profile.language && LANGS[profile.language]) uiLang = profile.language;
   if (profile.district) document.getElementById('home-greeting').textContent = 'Your farm · ' + profile.district;
 }
 
@@ -443,7 +434,7 @@ function loadProfile() {
 function renderLangModal() {
   ['ui-lang-options', 'chat-lang-options-modal'].forEach((containerId, idx) => {
     const lang = idx === 0 ? pendingUiLang : pendingChatLang;
-    document.getElementById(containerId).innerHTML = Object.entries(LANGS).map(([code, l]) =>
+    document.getElementById(containerId).innerHTML = Object.entries(LANGS).filter(([code]) => idx === 1 || code !== 'auto').map(([code, l]) =>
       `<div class="lang-option ${lang === code ? 'active' : ''}" onclick="${idx === 0 ? 'selectUiLang' : 'selectChatLang'}('${code}')">
         <div class="lang-option-name">${l.flag} ${l.name}</div>
         <div class="lang-option-region">${l.region}</div>
@@ -602,7 +593,7 @@ async function runDiagnosis() {
       body: JSON.stringify({
         image: currentPhotoBase64,
         mediaType: currentPhotoType,
-        system: `You are ZField crop diagnosis AI for Malawi farmers. ${LANG_INSTRUCTIONS[chatLang]}`,
+        system: `You are ZField crop diagnosis AI for Malawi farmers. ${LANG_INSTRUCTIONS[chatLang === 'auto' ? uiLang : chatLang]}`,
       }),
     });
 
@@ -699,9 +690,99 @@ function submitPost() {
   closePostModal();
 }
 
+// ===== HOME: only real data =====
+const DAY = new Date().toISOString().slice(0, 10);
+
+async function loadHomeWeather() {
+  const c = profile.districtCoords;
+  if (!c) { document.getElementById('home-rain').textContent = '--'; return; }
+  try {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m&daily=precipitation_sum&timezone=Africa%2FBlantyre&forecast_days=7`;
+    const data = await (await fetch(url)).json();
+    document.getElementById('home-temp').textContent = Math.round(data.current.temperature_2m) + '°C';
+    const rain = data.daily.precipitation_sum;
+    const next = rain.findIndex(r => r > 1);
+    document.getElementById('home-rain').textContent = next === 0 ? 'Rain today' : next > 0 ? 'Rain in ' + next + 'd' : 'Dry week';
+  } catch (e) {
+    document.getElementById('home-rain').textContent = 'No data';
+  }
+}
+
+async function loadAdvice() {
+  const box = document.getElementById('home-advice');
+  const source = document.getElementById('home-advice-source');
+  if (!profile.district) { box.textContent = 'Set up your farm profile to get advice for your area.'; return; }
+  const lang = profile.language || 'en';
+  const key = [DAY, profile.district, profile.crop, profile.plantingDate, lang].join('|');
+  const show = (a) => {
+    box.textContent = a.text;
+    source.textContent = `Based on the 7-day forecast for ${profile.district} (Open-Meteo), ${new Date(a.created).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}. AI advice: check with your extension worker before you act.`;
+  };
+  const cached = JSON.parse(localStorage.getItem('zfield_advice') || 'null');
+  if (cached && cached.key === key) return show(cached);
+  try {
+    const res = await fetch('/api/advice', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ district: profile.district, crop: profile.crop, plantingDate: profile.plantingDate, language: lang }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error);
+    localStorage.setItem('zfield_advice', JSON.stringify({ key, text: data.text, created: data.created }));
+    show(data);
+  } catch (e) {
+    box.textContent = 'Advice is not available right now. Please try again later.';
+  }
+}
+
+function loadSeason() {
+  const month = new Date().getMonth(); // 0 = January
+  if (profile.crop === 'maize' && (month >= 10 || month <= 2)) {
+    document.getElementById('home-season-text').textContent =
+      'November to March is Fall Armyworm season. Check your maize every week, early in the morning: look for ragged holes in the leaves and sawdust-like droppings in the funnel. If you find many, ask your extension worker what to do. (General guidance for this time of year, not a report of an outbreak.)';
+    document.getElementById('home-season').style.display = 'block';
+  }
+}
+
+async function loadPrices() {
+  const list = document.getElementById('home-prices');
+  const icons = { Maize: '🌽', Beans: '🫘', Cowpeas: '🫘', 'Pigeon peas': '🫛', Groundnuts: '🥜', Soybeans: '🫘', Rice: '🍚', Tomatoes: '🍅' };
+  try {
+    const data = await (await fetch('/data/prices.json')).json();
+    const d = profile.district;
+    const local = d && (data.districts[d] || data.districts[d + ' City']);
+    const prices = local && Object.keys(local).length ? local : data.national;
+    const where = prices === data.national ? 'Malawi' : d;
+    const month = new Date(data.date).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+    document.getElementById('home-prices-title').textContent = `Market prices · ${where} · ${month}`;
+    list.innerHTML = '';
+    for (const [crop, p] of Object.entries(prices)) {
+      const row = document.createElement('div');
+      row.className = 'price-row';
+      const left = document.createElement('div');
+      left.innerHTML = '<div class="price-crop"></div><div class="price-detail"></div>';
+      left.children[0].textContent = (icons[crop] || '🌱') + ' ' + crop;
+      left.children[1].textContent = `Retail · ${p.markets} market${p.markets > 1 ? 's' : ''}`;
+      const right = document.createElement('div');
+      right.className = 'price-val';
+      right.textContent = `MWK ${p.price.toLocaleString('en-GB')} / ${p.unit.toLowerCase()}`;
+      row.append(left, right);
+      list.appendChild(row);
+    }
+    document.getElementById('home-prices-source').textContent =
+      'Source: World Food Programme market monitoring (via HDX, CC BY-IGO). Prices buyers paid at markets, middle value. What you get when selling may be lower.';
+  } catch (e) {
+    list.innerHTML = '<div class="price-row"><div class="price-detail">Prices are not available right now.</div></div>';
+  }
+}
+
 // ===== INIT =====
 function init() {
   loadProfile();
+  loadHomeWeather();
+  loadAdvice();
+  loadSeason();
+  loadPrices();
   renderChatLangPills();
   renderPosts();
   document.getElementById('lang-flag').textContent = LANGS[uiLang].flag;

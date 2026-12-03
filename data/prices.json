@@ -1,0 +1,630 @@
+{
+ "source": "World Food Programme market monitoring, via the Humanitarian Data Exchange",
+ "license": "CC BY-IGO",
+ "date": "2026-11-15",
+ "priceType": "Retail (what buyers pay at the market), median of the markets checked",
+ "national": {
+  "Maize": {
+   "price": 1100,
+   "unit": "KG",
+   "markets": 91
+  },
+  "Beans": {
+   "price": 5000,
+   "unit": "KG",
+   "markets": 89
+  },
+  "Cowpeas": {
+   "price": 2750,
+   "unit": "KG",
+   "markets": 75
+  },
+  "Pigeon peas": {
+   "price": 2500,
+   "unit": "KG",
+   "markets": 54
+  }
+ },
+ "districts": {
+  "Balaka": {
+   "Maize": {
+    "price": 1200,
+    "unit": "KG",
+    "markets": 3
+   },
+   "Beans": {
+    "price": 5000,
+    "unit": "KG",
+    "markets": 3
+   },
+   "Cowpeas": {
+    "price": 2000,
+    "unit": "KG",
+    "markets": 3
+   },
+   "Pigeon peas": {
+    "price": 2100,
+    "unit": "KG",
+    "markets": 3
+   }
+  },
+  "Blantyre": {
+   "Maize": {
+    "price": 1200,
+    "unit": "KG",
+    "markets": 3
+   },
+   "Beans": {
+    "price": 5000,
+    "unit": "KG",
+    "markets": 3
+   },
+   "Cowpeas": {
+    "price": 3000,
+    "unit": "KG",
+    "markets": 3
+   },
+   "Pigeon peas": {
+    "price": 2050,
+    "unit": "KG",
+    "markets": 2
+   }
+  },
+  "Blantyre City": {
+   "Maize": {
+    "price": 1140,
+    "unit": "KG",
+    "markets": 1
+   },
+   "Beans": {
+    "price": 5000,
+    "unit": "KG",
+    "markets": 1
+   },
+   "Cowpeas": {
+    "price": 2500,
+    "unit": "KG",
+    "markets": 1
+   },
+   "Pigeon peas": {
+    "price": 3000,
+    "unit": "KG",
+    "markets": 1
+   }
+  },
+  "Chikwawa": {
+   "Maize": {
+    "price": 1163,
+    "unit": "KG",
+    "markets": 4
+   },
+   "Beans": {
+    "price": 5250,
+    "unit": "KG",
+    "markets": 4
+   },
+   "Cowpeas": {
+    "price": 2750,
+    "unit": "KG",
+    "markets": 4
+   },
+   "Pigeon peas": {
+    "price": 2525,
+    "unit": "KG",
+    "markets": 4
+   }
+  },
+  "Chiradzulu": {
+   "Maize": {
+    "price": 1100,
+    "unit": "KG",
+    "markets": 1
+   },
+   "Beans": {
+    "price": 6000,
+    "unit": "KG",
+    "markets": 1
+   },
+   "Cowpeas": {
+    "price": 3000,
+    "unit": "KG",
+    "markets": 1
+   },
+   "Pigeon peas": {
+    "price": 2000,
+    "unit": "KG",
+    "markets": 1
+   }
+  },
+  "Chitipa": {
+   "Maize": {
+    "price": 700,
+    "unit": "KG",
+    "markets": 3
+   },
+   "Beans": {
+    "price": 4750,
+    "unit": "KG",
+    "markets": 3
+   }
+  },
+  "Dedza": {
+   "Maize": {
+    "price": 1100,
+    "unit": "KG",
+    "markets": 2
+   },
+   "Beans": {
+    "price": 4500,
+    "unit": "KG",
+    "markets": 2
+   },
+   "Cowpeas": {
+    "price": 1650,
+    "unit": "KG",
+    "markets": 2
+   },
+   "Pigeon peas": {
+    "price": 3000,
+    "unit": "KG",
+    "markets": 1
+   }
+  },
+  "Dowa": {
+   "Maize": {
+    "price": 1050,
+    "unit": "KG",
+    "markets": 5
+   },
+   "Beans": {
+    "price": 5000,
+    "unit": "KG",
+    "markets": 4
+   },
+   "Cowpeas": {
+    "price": 2500,
+    "unit": "KG",
+    "markets": 4
+   },
+   "Pigeon peas": {
+    "price": 3000,
+    "unit": "KG",
+    "markets": 1
+   }
+  },
+  "Karonga": {
+   "Maize": {
+    "price": 813,
+    "unit": "KG",
+    "markets": 2
+   },
+   "Beans": {
+    "price": 4500,
+    "unit": "KG",
+    "markets": 2
+   },
+   "Cowpeas": {
+    "price": 2500,
+    "unit": "KG",
+    "markets": 1
+   }
+  },
+  "Kasungu": {
+   "Maize": {
+    "price": 925,
+    "unit": "KG",
+    "markets": 2
+   },
+   "Beans": {
+    "price": 4500,
+    "unit": "KG",
+    "markets": 2
+   },
+   "Cowpeas": {
+    "price": 2500,
+    "unit": "KG",
+    "markets": 1
+   },
+   "Pigeon peas": {
+    "price": 3000,
+    "unit": "KG",
+    "markets": 1
+   }
+  },
+  "Lilongwe": {
+   "Maize": {
+    "price": 1050,
+    "unit": "KG",
+    "markets": 2
+   },
+   "Beans": {
+    "price": 6000,
+    "unit": "KG",
+    "markets": 2
+   },
+   "Cowpeas": {
+    "price": 3750,
+    "unit": "KG",
+    "markets": 2
+   },
+   "Pigeon peas": {
+    "price": 3500,
+    "unit": "KG",
+    "markets": 1
+   }
+  },
+  "Lilongwe City": {
+   "Maize": {
+    "price": 950,
+    "unit": "KG",
+    "markets": 1
+   },
+   "Beans": {
+    "price": 6000,
+    "unit": "KG",
+    "markets": 1
+   }
+  },
+  "Machinga": {
+   "Maize": {
+    "price": 1200,
+    "unit": "KG",
+    "markets": 8
+   },
+   "Beans": {
+    "price": 6000,
+    "unit": "KG",
+    "markets": 8
+   },
+   "Cowpeas": {
+    "price": 3000,
+    "unit": "KG",
+    "markets": 7
+   },
+   "Pigeon peas": {
+    "price": 2700,
+    "unit": "KG",
+    "markets": 7
+   }
+  },
+  "Mangochi": {
+   "Maize": {
+    "price": 1200,
+    "unit": "KG",
+    "markets": 3
+   },
+   "Beans": {
+    "price": 5000,
+    "unit": "KG",
+    "markets": 3
+   },
+   "Cowpeas": {
+    "price": 2750,
+    "unit": "KG",
+    "markets": 3
+   },
+   "Pigeon peas": {
+    "price": 2400,
+    "unit": "KG",
+    "markets": 3
+   }
+  },
+  "Mchinji": {
+   "Maize": {
+    "price": 1000,
+    "unit": "KG",
+    "markets": 3
+   },
+   "Beans": {
+    "price": 6000,
+    "unit": "KG",
+    "markets": 3
+   },
+   "Cowpeas": {
+    "price": 3500,
+    "unit": "KG",
+    "markets": 3
+   }
+  },
+  "Mulanje": {
+   "Maize": {
+    "price": 1250,
+    "unit": "KG",
+    "markets": 5
+   },
+   "Beans": {
+    "price": 5000,
+    "unit": "KG",
+    "markets": 5
+   },
+   "Cowpeas": {
+    "price": 2500,
+    "unit": "KG",
+    "markets": 5
+   },
+   "Pigeon peas": {
+    "price": 2500,
+    "unit": "KG",
+    "markets": 5
+   }
+  },
+  "Mwanza": {
+   "Maize": {
+    "price": 1000,
+    "unit": "KG",
+    "markets": 1
+   },
+   "Beans": {
+    "price": 5000,
+    "unit": "KG",
+    "markets": 1
+   },
+   "Cowpeas": {
+    "price": 4000,
+    "unit": "KG",
+    "markets": 1
+   },
+   "Pigeon peas": {
+    "price": 1500,
+    "unit": "KG",
+    "markets": 1
+   }
+  },
+  "Mzimba": {
+   "Maize": {
+    "price": 900,
+    "unit": "KG",
+    "markets": 3
+   },
+   "Beans": {
+    "price": 5000,
+    "unit": "KG",
+    "markets": 3
+   },
+   "Cowpeas": {
+    "price": 3000,
+    "unit": "KG",
+    "markets": 1
+   }
+  },
+  "Mzuzu City": {
+   "Maize": {
+    "price": 850,
+    "unit": "KG",
+    "markets": 1
+   },
+   "Beans": {
+    "price": 4500,
+    "unit": "KG",
+    "markets": 1
+   },
+   "Cowpeas": {
+    "price": 3000,
+    "unit": "KG",
+    "markets": 1
+   }
+  },
+  "Neno": {
+   "Maize": {
+    "price": 1000,
+    "unit": "KG",
+    "markets": 1
+   },
+   "Beans": {
+    "price": 6500,
+    "unit": "KG",
+    "markets": 1
+   },
+   "Cowpeas": {
+    "price": 3000,
+    "unit": "KG",
+    "markets": 1
+   },
+   "Pigeon peas": {
+    "price": 2000,
+    "unit": "KG",
+    "markets": 1
+   }
+  },
+  "Nkhata Bay": {
+   "Maize": {
+    "price": 900,
+    "unit": "KG",
+    "markets": 3
+   },
+   "Beans": {
+    "price": 6000,
+    "unit": "KG",
+    "markets": 3
+   },
+   "Cowpeas": {
+    "price": 3300,
+    "unit": "KG",
+    "markets": 2
+   },
+   "Pigeon peas": {
+    "price": 3300,
+    "unit": "KG",
+    "markets": 2
+   }
+  },
+  "Nkhotakota": {
+   "Maize": {
+    "price": 1060,
+    "unit": "KG",
+    "markets": 2
+   },
+   "Beans": {
+    "price": 4350,
+    "unit": "KG",
+    "markets": 2
+   },
+   "Cowpeas": {
+    "price": 2750,
+    "unit": "KG",
+    "markets": 2
+   },
+   "Pigeon peas": {
+    "price": 2000,
+    "unit": "KG",
+    "markets": 1
+   }
+  },
+  "Nsanje": {
+   "Maize": {
+    "price": 1270,
+    "unit": "KG",
+    "markets": 6
+   },
+   "Beans": {
+    "price": 5375,
+    "unit": "KG",
+    "markets": 6
+   },
+   "Cowpeas": {
+    "price": 2300,
+    "unit": "KG",
+    "markets": 6
+   },
+   "Pigeon peas": {
+    "price": 2700,
+    "unit": "KG",
+    "markets": 6
+   }
+  },
+  "Ntcheu": {
+   "Maize": {
+    "price": 984,
+    "unit": "KG",
+    "markets": 4
+   },
+   "Beans": {
+    "price": 4500,
+    "unit": "KG",
+    "markets": 4
+   },
+   "Cowpeas": {
+    "price": 1600,
+    "unit": "KG",
+    "markets": 3
+   },
+   "Pigeon peas": {
+    "price": 3000,
+    "unit": "KG",
+    "markets": 1
+   }
+  },
+  "Ntchisi": {
+   "Maize": {
+    "price": 1000,
+    "unit": "KG",
+    "markets": 5
+   },
+   "Beans": {
+    "price": 4500,
+    "unit": "KG",
+    "markets": 4
+   },
+   "Cowpeas": {
+    "price": 2500,
+    "unit": "KG",
+    "markets": 3
+   }
+  },
+  "Phalombe": {
+   "Maize": {
+    "price": 1150,
+    "unit": "KG",
+    "markets": 4
+   },
+   "Beans": {
+    "price": 5500,
+    "unit": "KG",
+    "markets": 4
+   },
+   "Cowpeas": {
+    "price": 2650,
+    "unit": "KG",
+    "markets": 4
+   },
+   "Pigeon peas": {
+    "price": 2550,
+    "unit": "KG",
+    "markets": 4
+   }
+  },
+  "Rumphi": {
+   "Maize": {
+    "price": 750,
+    "unit": "KG",
+    "markets": 2
+   },
+   "Beans": {
+    "price": 5250,
+    "unit": "KG",
+    "markets": 2
+   }
+  },
+  "Salima": {
+   "Maize": {
+    "price": 1150,
+    "unit": "KG",
+    "markets": 2
+   },
+   "Beans": {
+    "price": 5250,
+    "unit": "KG",
+    "markets": 2
+   },
+   "Cowpeas": {
+    "price": 1650,
+    "unit": "KG",
+    "markets": 2
+   }
+  },
+  "Thyolo": {
+   "Maize": {
+    "price": 1200,
+    "unit": "KG",
+    "markets": 3
+   },
+   "Beans": {
+    "price": 5000,
+    "unit": "KG",
+    "markets": 3
+   },
+   "Cowpeas": {
+    "price": 2500,
+    "unit": "KG",
+    "markets": 3
+   },
+   "Pigeon peas": {
+    "price": 2650,
+    "unit": "KG",
+    "markets": 2
+   }
+  },
+  "Zomba": {
+   "Maize": {
+    "price": 1175,
+    "unit": "KG",
+    "markets": 6
+   },
+   "Beans": {
+    "price": 5000,
+    "unit": "KG",
+    "markets": 6
+   },
+   "Cowpeas": {
+    "price": 3000,
+    "unit": "KG",
+    "markets": 6
+   },
+   "Pigeon peas": {
+    "price": 2450,
+    "unit": "KG",
+    "markets": 6
+   }
+  }
+ }
+}
