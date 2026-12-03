@@ -1,0 +1,9 @@
+{
+  "name": "zfield-agent",
+  "private": true,
+  "type": "module",
+  "description": "ZField step 1: the smallest agent (Claude + weather tool + loop)",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0"
+  }
+}
